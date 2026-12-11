@@ -4,7 +4,7 @@ Sistema de fotos de evolução de pacientes para clínicas de estética e saúde
 
 ## 🎬 Apresentação
 
-- **Vídeo de apresentação (2min20s):** [apresentacao/video-apresentacao-evolumed.mp4](apresentacao/video-apresentacao-evolumed.mp4)
+- **Vídeo de apresentação:** _link a adicionar_
 - **Site do projeto (Lovable):** _link a adicionar_
 
 ## Arquivos
