@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/evolumed-logo.jpg" alt="EvoluMed" width="600"></p>
+
 # EvoluMed
 
 Sistema de fotos de evolução de pacientes para clínicas de estética e saúde, criado na Clínica Homenz Hortolândia.
@@ -8,6 +10,7 @@ Sistema de fotos de evolução de pacientes para clínicas de estética e saúde
 - **Site do projeto (Lovable):** _link a adicionar_
 
 ## Arquivos
+- `assets/` — logo e ícone (capa do aplicativo) do EvoluMed
 
 - `index.html` — código do sistema (página única; roda como artifact do Claude, com banco de dados `pacientes`, `fotos` e `estoque` e armazenamento de imagens)
 - `ROADMAP.md` — o que está pronto e o que vem a seguir
