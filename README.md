@@ -1,4 +1,5 @@
 <p align="center"><img src="assets/evolumed-logo.jpg" alt="EvoluMed" width="600"></p>
+<p align="center"><img src="assets/evolumed-icone.jpg" alt="Ícone do app EvoluMed" width="160"></p>
 
 # EvoluMed
 
