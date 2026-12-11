@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fotos de Evolução – Homenz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE: clínico, calmo, preciso — prontuário fotográfico
+   IDEA: um álbum de evolução: cada sessão é uma folha com os mesmos ângulos lado a lado
+   PICTURE: a grade de ângulos por sessão e o comparativo antes/depois em tamanho grande
+   COLOUR and TYPE: faixa azul royal Homenz, branco, menta como acento; Jost títulos, IBM Plex corpo
+   LAYOUT: faixa fixa com logo e busca; lista de pacientes; ficha do paciente com linha do tempo e comparativo */
+:root{color-scheme:light dark;
+ --band:#0a2ddb;--band2:#0637f2;--mint:#5ef5be;
+ --bg:light-dark(#eef2fc,#060d2e);--card:light-dark(#fff,#0c1640);--card2:light-dark(#f4f6fe,#111d50);
+ --ink:light-dark(#0b1546,#e7ecff);--muted:light-dark(#56608a,#9ca8d6);--line:light-dark(#d6dcf3,#21306a);
+ --acc:light-dark(#1336e0,#5ef5be);--accInk:light-dark(#fff,#06183d);--bad:light-dark(#b0342c,#ef8076)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0)}
+h1,h2,h3{font-family:Jost,system-ui,sans-serif;margin:0;line-height:1.1}
+header{position:sticky;top:0;z-index:5;background:radial-gradient(120% 160% at 30% 0%,var(--band2),var(--band));color:#fff;padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));box-shadow:0 2px 12px #06145a40}
+.hrow{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font:700 20px Jost;letter-spacing:.02em}.logo{height:34px;width:auto;display:block}.sep{width:1px;align-self:stretch;background:#ffffff55;margin:2px 4px}
+@media(max-width:480px){.logo{height:26px}.brand{font-size:17px}}
+.sub{font-size:13px;opacity:.85}
+.wrap{max-width:1100px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left))}
+button,.btn{appearance:none;border:0;border-radius:10px;font:600 15px "IBM Plex Sans";padding:11px 16px;min-height:44px;cursor:pointer;background:var(--acc);color:var(--accInk)}
+button.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+button.danger{background:none;color:var(--bad);border:1px solid var(--bad)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+input,select{font:16px "IBM Plex Sans";padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;width:100%}
+label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.bar input{flex:1 1 220px;width:auto}
+.status{font-size:13px;color:var(--muted);margin:0 0 12px}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;cursor:pointer;text-align:left;color:var(--ink);font:inherit;min-height:84px}
+.pc:hover{border-color:var(--acc)}
+.av{width:60px;height:60px;border-radius:12px;background:var(--card2);flex:none;object-fit:cover;display:grid;place-items:center;font:700 20px Jost;color:var(--muted)}
+.pc b{display:block;font-weight:600;line-height:1.25}.pc small{color:var(--muted);font-size:13px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
+.ficha h2{font-size:clamp(24px,4vw,34px)}
+.tabs{display:flex;gap:6px;margin:14px 0;overflow-x:auto}.tabs button{background:var(--card2);color:var(--ink);border:1px solid var(--line)}.tabs button.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.sess{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.sess header{all:unset;display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.sess h3{font-size:20px}.sess .d{color:var(--muted);font-size:14px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.ph{position:relative;border-radius:12px;overflow:hidden;background:var(--card2);aspect-ratio:3/4;cursor:zoom-in;border:0;padding:0}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph span{position:absolute;left:6px;bottom:6px;background:#06183dcc;color:#fff;font-size:12px;padding:2px 8px;border-radius:6px}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media(max-width:600px){.cmp{grid-template-columns:1fr 1fr}.cmp>div:first-child{grid-column:1/-1}}
+.slider{position:relative;max-width:620px;margin:0 auto;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--card2);touch-action:none;user-select:none}
+.slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slider .top{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 0 0 50%)}
+.slider img,.side .ph img{transform-origin:50% 50%}
+.slider.al .top{clip-path:none!important;opacity:.5}.slider.al .h{display:none}.slider.al{cursor:move}
+.stage{position:absolute;inset:0;transform-origin:0 0}
+.aj .pad{display:grid;grid-template-columns:repeat(3,44px);gap:4px}.aj .pad button{padding:0;min-height:44px}
+.vz{position:absolute;right:10px;bottom:10px;z-index:3;background:#06183dd0;color:#fff;font:600 13px Jost;padding:4px 10px;border-radius:8px}
+.aj{max-width:620px;margin:12px auto 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px}
+.aj .r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.aj input[type=range]{flex:1 1 160px;min-height:0;padding:0;border:0;background:none;accent-color:var(--acc)}
+.ajw{display:flex;gap:8px;justify-content:center;align-items:stretch;max-width:760px;margin:0 auto}
+.ajw .slider{flex:1 1 auto;margin:0;max-width:min(560px,calc(72vh*.75));min-width:0}
+.rail{display:flex;gap:6px;flex:0 0 auto}
+.rc{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 4px;width:58px}
+.rc span{font:600 11px Jost;text-align:center;line-height:1.1}
+.rc button{min-height:40px;width:46px;padding:0;font-size:20px}.rc button.sm{font-size:11px;line-height:1.1;min-height:44px;padding:2px}
+.rc input[type=range]{flex:1 1 auto;min-height:120px;width:32px;padding:0;border:0;background:none;accent-color:var(--acc);writing-mode:vertical-lr;direction:rtl;-webkit-appearance:slider-vertical;appearance:slider-vertical}
+.rc.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}.rc b{font-size:12px}
+.vzb{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:3;display:flex;gap:6px;align-items:center;background:#06183dd0;border-radius:12px;padding:5px}
+.vzb button{min-height:36px;padding:4px 10px;font-size:14px}.vzb span{color:#fff;font:600 13px Jost;min-width:30px;text-align:center}
+.aj .seg button{min-height:38px;padding:6px 12px}
+.slider .h{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+.slider .h::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--mint);color:#06183d;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.tag{position:absolute;top:10px;background:#06183dd0;color:#fff;font:600 13px Jost;padding:4px 10px;border-radius:8px;z-index:2}
+.side{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;margin:0 auto}.side .ph{cursor:default}
+dialog{border:0;border-radius:18px;padding:0;width:min(720px,94vw);max-height:90vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#020a2acc}
+.dh{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.db{padding:16px 18px;overflow:auto;max-height:calc(90vh - 140px)}
+.df{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.up{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,150px);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.up img{width:72px;height:96px;object-fit:cover;border-radius:8px}
+.up small{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.big{max-width:100%;max-height:72vh;display:block;margin:0 auto;border-radius:12px}
+.prog{height:6px;background:var(--card2);border-radius:3px;overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:var(--acc);width:0}
+.note{font-size:13px;color:var(--muted)}
+.desc{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-4px 0 10px;padding:8px 12px;border-radius:10px;background:var(--card2);border:1px solid var(--line)}
+.desc span{font:600 15px Jost;color:var(--ink,inherit)}.desc small{display:block;font:500 11px Jost;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.desc i{font-weight:400;color:var(--muted)}
+button.sm{padding:4px 10px;font-size:13px;min-height:0}
+.trs{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 12px}.trs button{padding:6px 14px}
+.kit{margin:-4px 0 10px;font-size:14px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 14px}.chips button{min-height:36px;padding:6px 12px;font-size:14px;background:var(--card2);color:var(--ink);border:1px solid var(--line)}.chips button.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.tt{font:600 12px Jost;padding:2px 8px;border-radius:6px;background:var(--card2);color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+.pc .star{margin-left:auto;font-size:20px;color:#f4b400}
+.pac{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}.pac div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.pac b{font:700 20px Jost;display:block}.pac small{color:var(--muted);font-size:13px}
+.miss{background:none;border:1.5px dashed var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.miss .d{color:var(--muted);font-size:14px}
+button.starb{background:var(--card2);color:var(--ink);border:1px solid var(--line)}button.starb.on{background:#f4b400;color:#1b1300;border-color:#f4b400}
+.warn{grid-column:1/-1;margin-top:2px;padding:8px 10px;border-radius:10px;background:#fff4d6;color:#5a3d00;font-size:13px;display:flex;flex-direction:column;gap:4px}.warn label{display:flex;gap:6px;align-items:center;font-weight:500}
+.kit b{background:var(--acc);color:var(--accInk);font:600 13px Jost;padding:2px 9px;border-radius:6px}
+.pnota{margin:6px 0 10px;padding:8px 12px;border-radius:10px;background:#fde8e8;border:1px solid #f1a5a5;color:#8a1c1c;font-weight:600;font-size:14px}.pnota-i{color:#d93025}
+</style></head><body>
+<header><div class="hrow"><img src="logo.png" alt="Homenz" class="logo"><div class="sep"></div><div><div class="brand">Fotos de evolução</div><div class="sub">Hortolândia · uso interno da equipe</div></div></div></header>
+<main class="wrap" id="app"><p class="status" id="st">Carregando…</p></main>
+
+<dialog id="dlg"><div class="dh"><h3 id="dt"></h3><button class="ghost" data-close>Fechar</button></div><div class="db" id="dbody"></div><div class="df" id="dfoot"></div></dialog>
+
+<script>
+{
+const ANG=['Frente','Topo','Coroa','Lateral esq.','Lateral dir.','Repouso','Testa (surpresa)','Bravo','Sorriso','Outro'];
+const AREAS=['Capilar','Facial','Corporal'];
+let db=null,assets=null,P=[],F=[],E=[],A=[],cur=null,tab='linha',q='';
+const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const fmt=d=>{if(!d)return'';const[a,m,dd]=d.split('-');return `${dd}/${m}/${a}`};
+const today=()=>new Date().toLocaleDateString('sv-SE');
+const src=f=>f.assetId?'/_blob/'+encodeURIComponent(f.assetId):'';
+const fotosDe=id=>F.filter(f=>f.pacienteId===id);
+const sessoes=id=>{const m=new Map();for(const f of fotosDe(id)){const k=(f.tratamento||'')+'|'+f.sessao;if(!m.has(k))m.set(k,{k,n:f.sessao,data:f.data,trat:f.tratamento||'',fotos:[]});const s=m.get(k);s.fotos.push(f);if(f.descricao&&!s.desc)s.desc=f.descricao;if(f.data<s.data)s.data=f.data}
+ return [...m.values()].sort((a,b)=>(a.n-b.n)||a.data.localeCompare(b.data)).map(s=>(s.fotos.sort((x,y)=>ANG.indexOf(x.angulo)-ANG.indexOf(y.angulo)),s))};
+
+// sessão do estoque: mesma data; se não houver, mesmo número de sessão
+const PROF={P:'Dra. Pâmella',E:'Dra. Érica',G:'Gabriella Brito'},TRAT={C:'Capilar',F:'Facial',O:'Corporal'};
+const ATIVOS={'Kit 1':'Dutasterida, Fator de crescimento, Minoxidil','Kit 2':'Complexo vitamínico, Finasterida, Minoxidil','Kit 3':'Cafeína, Finasterida, Minoxidil'};
+function parseRows(docs){const out=[],vis=new Set();for(const d of docs){for(const r of (d.rows||[])){if(vis.has(r))continue;vis.add(r);const[nome,n,tot,data,kit,t,p,extra]=String(r).split('|');
+ out.push({nome,pacienteId:slug(nome),sessaoNum:n?+n:null,total:tot?+tot:null,data,kit:kit||'',trat:TRAT[t]||'',prof:PROF[p]||p||'',extra:extra||''})}}
+ return out.sort((a,b)=>a.data.localeCompare(b.data))}
+const estDe=id=>E.filter(e=>e.pacienteId===id);
+const est=(pid,n,d)=>{const L=estDe(pid);return L.find(e=>e.data===d)||L.find(e=>e.sessaoNum===n)||null};
+const descAuto=(pid,x)=>{const e=est(pid,x.n,x.data);if(e){if(e.kit)return (e.trat||'Capilar')+' · '+e.kit+(e.extra?' · '+e.extra:'');if(e.extra)return e.extra}const t=x.trat||(e&&e.trat)||'';return t?'Sessão de tratamento '+t.toLowerCase():''};
+const descDe=(pid,x)=>x.desc||descAuto(pid,x);
+const kitTxt=e=>{if(!e)return[];const a=e.kit.split(' + ').map(k=>ATIVOS[k]).filter(Boolean).join(' · ');return [e.kit||e.extra||e.trat,[e.kit?e.extra:'',a].filter(Boolean).join(' · '),e.prof].filter(Boolean)};
+// pacientes: cadastrados + todos que têm sessão no estoque
+function todos(){const m=new Map(P.map(p=>[p.id,{...p}]));for(const e of E){if(!m.has(e.pacienteId))m.set(e.pacienteId,{id:e.pacienteId,nome:e.nome,virtual:true})}
+ for(const p of m.values()){p.trats=[...new Set(estDe(p.id).map(e=>e.trat).filter(Boolean))];if(p.area&&!p.trats.includes(p.area))p.trats.push(p.area);for(const f of fotosDe(p.id))if(f.tratamento&&!p.trats.includes(f.tratamento))p.trats.push(f.tratamento)}return [...m.values()]}
+const semFoto=id=>{const ss=sessoes(id);return estDe(id).filter(e=>!ss.some(s=>s.data===e.data||(e.sessaoNum&&s.n===e.sessaoNum&&(s.trat||e.trat)===e.trat)))};
+let filt='todos';
+async function salvaPac(p,extra){const ref=db.doc('pacientes/'+p.id);
+ if(p.virtual)await ref.set({nome:p.nome,telefone:'',area:(p.trats||[])[0]||'',criadoEm:new Date().toISOString(),...extra});else await ref.update(extra)}
+function render(){
+ if(!db){app.innerHTML='<p class="status">Não foi possível abrir o banco de dados. Entre com sua conta Claude para usar o sistema.</p>';return}
+ A=todos();const h=location.hash.slice(1);cur=h.startsWith('p-')?A.find(p=>p.id===h.slice(2)):null;
+ cur?ficha():lista();
+}
+function lista(){
+ const list=A.filter(p=>(!q||slug(p.nome).includes(slug(q)))&&(filt==='todos'||(filt==='star'?p.destaque:p.trats.includes(filt)))).sort((a,b)=>a.nome.localeCompare(b.nome,'pt'));
+ const ch=[['todos','Todos'],['star','★ Destaques'],['Capilar','Capilar'],['Facial','Facial'],['Corporal','Corporal']];
+ app.innerHTML=`<div class="bar"><input id="q" placeholder="Buscar paciente…" value="${esc(q)}" aria-label="Buscar paciente"><button id="novo">+ Novo paciente</button></div>
+ <div class="chips">${ch.map(([k,l])=>`<button data-c="${k}" class="${filt===k?'on':''}">${l}</button>`).join('')}</div>
+ <p class="status">${list.length} de ${A.length} pacientes · ${F.length} fotos</p>
+ ${list.length?`<div class="plist">${list.map(p=>{const s=sessoes(p.id),last=s[s.length-1],th=last&&last.fotos[0];
+  return `<button class="pc" data-p="${esc(p.id)}">${th?`<img class="av" src="${esc(src(th))}" alt="">`:`<div class="av">${esc(p.nome.trim()[0]||'?')}</div>`}
+  <div><b>${esc(p.nome)}${p.nota?' <span class="pnota-i" title="'+esc(p.nota)+'">⚠</span>':''}</b><small>${s.length?`${s.length} sess${s.length>1?'ões':'ão'} com foto`:'Sem fotos ainda'}${(n=>n?` · ${n} sem foto`:'')(semFoto(p.id).length)}${p.trats.length?' · '+esc(p.trats.join(', ')):''}</small></div>${p.destaque?'<span class="star" aria-label="Destaque">★</span>':''}</button>`}).join('')}</div>`
+ :`<div class="empty">${A.length?'Nenhum paciente encontrado.':'Nenhum paciente cadastrado ainda.'}</div>`}`;
+ const qi=$('#q');qi.oninput=()=>{q=qi.value;const pos=qi.selectionStart;lista();const n=$('#q');n.focus();n.setSelectionRange(pos,pos)};
+ $('#novo').onclick=novoPaciente;
+ app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{filt=b.dataset.c;lista()});
+ app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>location.hash='p-'+b.dataset.p);
+}
+function ficha(){
+ const p=cur,sAll=sessoes(p.id);
+ const TS=[...new Set(sAll.map(x=>x.trat||'Outros'))];
+ if(ficha.pid!==p.id){ficha.pid=p.id;ficha.tr=null}
+ if(!TS.includes(ficha.tr))ficha.tr=TS.length>1?TS[0]:null;
+ const s=ficha.tr?sAll.filter(x=>(x.trat||'Outros')===ficha.tr):sAll;
+ app.innerHTML=`<div class="bar"><button class="ghost" id="voltar">← Pacientes</button></div>
+ <div class="ficha"><h2>${p.destaque?'<span style="color:#f4b400">★</span> ':''}${esc(p.nome)}</h2>${p.nota?`<p class="pnota">⚠ ${esc(p.nota)}</p>`:''}<p class="status">${sAll.length} sess${sAll.length===1?'ão':'ões'} com foto · ${fotosDe(p.id).length} fotos${p.trats.length?' · '+esc(p.trats.join(', ')):''}${p.telefone?' · '+esc(p.telefone):''}</p>
+ ${resumo(p)}
+ <div class="bar"><button id="add">+ Adicionar fotos</button><button class="starb ${p.destaque?'on':''}" id="star">${p.destaque?'★ Destaque':'☆ Marcar como destaque'}</button><button class="ghost" id="edit">Editar paciente</button></div>
+ ${TS.length>1?`<div class="trs"><span class="note">Tratamento:</span>${TS.map(t=>`<button class="${t===ficha.tr?'':'ghost'}" data-tr="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:''}
+ <div class="tabs"><button data-t="linha" class="${tab==='linha'?'on':''}">Linha do tempo</button><button data-t="cmp" class="${tab==='cmp'?'on':''}">Antes e depois</button></div>
+ <div id="tv"></div></div>`;
+ $('#voltar').onclick=()=>location.hash='';$('#add').onclick=()=>upload(p);$('#edit').onclick=()=>novoPaciente(p);
+ $('#star').onclick=async e=>{e.target.disabled=true;try{await salvaPac(p,{destaque:!p.destaque})}catch(err){e.target.disabled=false;alert('Não consegui salvar: '+(err&&err.message||err))}};
+ app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;ficha()});
+ app.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{ficha.tr=b.dataset.tr;ficha()});
+ const tv=$('#tv');
+ const sf=semFoto(p.id).filter(e=>!ficha.tr||!e.trat||e.trat===ficha.tr);
+ if(tab==='linha'){
+  const its=[...s.map(x=>({k:'f',n:x.n,d:x.data,x})),...sf.map(e=>({k:'m',n:e.sessaoNum||999,d:e.data,e}))].sort((a,b)=>(a.n-b.n)||a.d.localeCompare(b.d));
+  if(!its.length){tv.innerHTML='<div class="empty">Ainda não há fotos. Toque em “Adicionar fotos” e escolha as fotos da galeria do celular.</div>';return}
+  tv.innerHTML=its.map(it=>it.k==='m'?(e=>`<div class="miss"><div><b>${e.sessaoNum?e.sessaoNum+'ª sessão':'Sessão'}${e.trat?' · '+esc(e.trat):''}</b> <span class="d">${fmt(e.data)} · ${esc([e.kit||e.extra,e.prof].filter(Boolean).join(' · '))}</span><br><span class="note">Sessão lançada no estoque, ainda sem fotos</span></div><button data-m="${esc(e.data)}|${e.sessaoNum||''}|${esc(e.trat)}">+ Fotos desta sessão</button></div>`)(it.e):(x=>`<section class="sess"><header><h3>${x.n}ª sessão ${(t=>t?`<span class="tt">${esc(t)}</span>`:'')(x.trat||(est(p.id,x.n,x.data)||{}).trat)}</h3><span class="d">${fmt(x.data)}</span></header>
+  <div class="desc"><span><small>O que foi feito</small>${(d=>d?esc(d):'<i>Sem descrição</i>')(descDe(p.id,x))}</span><button class="ghost sm" data-ed="${esc(x.k)}">✎ Editar</button></div>
+  ${(k=>k.length?`<p class="kit"><b>${esc(k[0])}</b>${k.slice(1).map(esc).join(' · ')}</p>`:'')(kitTxt(est(p.id,x.n,x.data)))}
+  <div class="grid">${x.fotos.map(f=>`<button class="ph" data-f="${esc(f.id)}"><img loading="lazy" src="${esc(src(f))}" alt="${esc(f.angulo)}"><span>${esc(f.angulo)}</span></button>`).join('')}</div></section>`)(it.x)).join('');
+  tv.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const[d,n,t]=b.dataset.m.split('|');upload(p,{n:+n||null,d,t})});
+  tv.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>editaDesc(p,s.find(x=>x.k===b.dataset.ed)));
+  tv.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>verFoto(F.find(f=>f.id===b.dataset.f)));
+ }else if(!s.length){tv.innerHTML='<div class="empty">Ainda não há fotos para comparar.</div>'}else comparar(tv,s);
+}
+function resumo(p){const L=estDe(p.id);if(!L.length)return '';
+ const por={};for(const e of L){const k=e.trat||'Outro';if(!por[k]||e.data>=por[k].data)por[k]=e}
+ return `<div class="pac">${Object.entries(por).map(([t,e])=>{const n=e.sessaoNum,tot=e.total;
+  let big=n?`${n}ª sessão`:'Sessão',sub;
+  if(n&&tot){big=`${n} de ${tot}`;sub=n>=tot?'pacote concluído':`faltam ${tot-n} sess${tot-n>1?'ões':'ão'}`}else sub='total do pacote não informado';
+  return `<div><small>${esc(t)} · última em ${fmt(e.data)}</small><b>${esc(big)}</b><small>${esc(sub)}</small></div>`}).join('')}</div>`}
+const tf=f=>{const a=(f&&f.aj)||{};return `transform:translate(${a.x||0}%,${a.y||0}%) scale(${a.z||1})`};
+function comparar(tv,s){
+ const angs=ANG.filter(a=>s.some(x=>x.fotos.some(f=>f.angulo===a)));
+ const st=comparar.st&&comparar.st.pid===cur.id?comparar.st:(comparar.st={pid:cur.id,a:angs[0],x:s[0].k,y:s[s.length-1].k,modo:'lado',al:false,qual:'y'});
+ if(!angs.includes(st.a))st.a=angs[0];if(!s.some(z=>z.k===st.x))st.x=s[0].k;if(!s.some(z=>z.k===st.y))st.y=s[s.length-1].k;
+ const opt=(v)=>s.map(x=>`<option value="${esc(x.k)}" ${x.k===v?'selected':''}>${x.n}ª${x.trat?' '+esc(x.trat):''} · ${fmt(x.data)}${(d=>d?' · '+esc(d):'')(descDe(cur.id,x))}</option>`).join('');
+ const pick=(n)=>{const x=s.find(z=>z.k===n);return x&&(x.fotos.find(f=>f.angulo===st.a))};
+ const A=pick(st.x),B=pick(st.y);
+ const aj=f=>Object.assign({z:1,x:0,y:0},f&&f.aj||{});
+ tv.innerHTML=`<div class="cmp"><div><label for="ca">Ângulo</label><select id="ca">${angs.map(a=>`<option ${a===st.a?'selected':''}>${esc(a)}</option>`).join('')}</select></div>
+ <div><label for="cx">Antes</label><select id="cx">${opt(st.x)}</select></div><div><label for="cy">Depois</label><select id="cy">${opt(st.y)}</select></div></div>
+ <div class="bar"><button class="${st.modo==='lado'?'':'ghost'}" id="m1">Lado a lado</button><button class="${st.modo==='cort'?'':'ghost'}" id="m2">Cortina</button>${A&&B?`<button class="${st.al?'':'ghost'}" id="m3">${st.al?'✓ Ajustando tamanho':'Ajustar tamanho'}</button>`:''}</div>
+ ${!A||!B?`<div class="empty">Falta a foto de ${esc(st.a)} em uma das sessões escolhidas.</div>`:(st.modo==='lado'&&!st.al)?
+ `<div class="side"><div class="ph"><img src="${esc(src(A))}" alt="Antes" style="${tf(A)}"><span>ANTES · ${fmt(A.data)}</span></div><div class="ph"><img src="${esc(src(B))}" alt="Depois" style="${tf(B)}"><span>DEPOIS · ${fmt(B.data)}</span></div></div>`:
+ `${st.al?`<div class="ajw"><div class="rc" id="rA"><span>Tamanho<br><b>ANTES</b></span><button class="ghost" data-zp="x" aria-label="Aumentar antes">+</button><input data-zz="x" type="range" min="0.5" max="2.5" step="0.005" aria-label="Tamanho do antes"><button class="ghost" data-zm="x" aria-label="Diminuir antes">−</button></div>`:''}<div class="slider ${st.al?'al':''}" id="sl"><div class="stage" id="stg"><img id="ia" src="${esc(src(A))}" alt="Antes" style="${tf(A)}"><div class="top"><img id="ib" src="${esc(src(B))}" alt="Depois" style="${tf(B)}"></div></div><div class="h"></div>${st.al?'<div class="vzb"><button class="ghost" id="vm" aria-label="Menos zoom">🔍−</button><span id="vzl">1×</span><button class="ghost" id="vp" aria-label="Mais zoom">🔍+</button><button class="ghost" id="vt">Mover tela</button></div>':''}<span class="tag" style="left:10px">ANTES · ${fmt(A.data)}</span><span class="tag" style="right:10px">DEPOIS · ${fmt(B.data)}</span></div>${st.al?`<div class="rc" id="rB"><span>Tamanho<br><b>DEPOIS</b></span><button class="ghost" data-zp="y" aria-label="Aumentar depois">+</button><input data-zz="y" type="range" min="0.5" max="2.5" step="0.005" aria-label="Tamanho do depois"><button class="ghost" data-zm="y" aria-label="Diminuir depois">−</button></div></div>`:''}
+ ${st.al?`<div class="aj"><p class="note" style="margin:0">As duas fotos aparecem uma sobre a outra, meio transparentes. Escolha qual foto mexer, arraste para posicionar e use a barra para deixar a cabeça do mesmo tamanho.</p>
+ <div class="r seg"><button id="qa" class="${st.qual==='x'?'':'ghost'}">Mexer no ANTES</button><button id="qb" class="${st.qual==='y'?'':'ghost'}">Mexer no DEPOIS</button></div>
+ <p class="note" style="margin:0">A barra da <b>esquerda</b> muda o tamanho do ANTES e a da <b>direita</b> o do DEPOIS. O zoom (🔍) fica em cima da foto; com zoom, toque em “Mover tela” para andar pela foto (ou pinça com 2 dedos).</p>
+ <div class="r"><span class="note">Ajuste fino:</span><div class="pad"><span></span><button class="ghost" data-n="0,-1" aria-label="Para cima">↑</button><span></span><button class="ghost" data-n="-1,0" aria-label="Para a esquerda">←</button><button class="ghost" data-n="0,1" aria-label="Para baixo">↓</button><button class="ghost" data-n="1,0" aria-label="Para a direita">→</button></div></div>
+ <div class="r"><button class="ghost" id="zr">Voltar ao original</button><button id="zs" style="margin-left:auto">Salvar ajuste</button></div><p class="note" id="zmsg" style="margin:0"></p></div>`:''}`}`;
+ $('#ca').onchange=e=>{st.a=e.target.value;comparar(tv,s)};$('#cx').onchange=e=>{st.x=e.target.value;comparar(tv,s)};$('#cy').onchange=e=>{st.y=e.target.value;comparar(tv,s)};
+ $('#m1').onclick=()=>{st.modo='lado';st.al=false;comparar(tv,s)};$('#m2').onclick=()=>{st.modo='cort';st.al=false;comparar(tv,s)};
+ if($('#m3'))$('#m3').onclick=()=>{st.al=!st.al;comparar(tv,s)};
+ const sl=$('#sl');if(!sl)return;
+ if(!st.al){const set=e=>{const r=sl.getBoundingClientRect();const p=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));sl.querySelector('.top').style.clipPath=`inset(0 0 0 ${p}%)`;sl.querySelector('.h').style.left=p+'%'};
+  sl.onpointerdown=e=>{sl.setPointerCapture(e.pointerId);set(e)};sl.onpointermove=e=>{if(e.buttons)set(e)};return}
+ // modo ajustar
+ const W={x:aj(A),y:aj(B)};const img=k=>k==='x'?$('#ia'):$('#ib');const fo=k=>k==='x'?A:B;
+ const apply=k=>{const a=W[k];img(k).style.transform=`translate(${a.x}%,${a.y}%) scale(${a.z})`};
+ const sync=()=>{tv.querySelectorAll('[data-zz]').forEach(r=>r.value=W[r.dataset.zz].z);$('#rA').classList.toggle('on',st.qual==='x');$('#rB').classList.toggle('on',st.qual==='y')};
+ const qsel=k=>{st.qual=k;$('#qa').className=k==='x'?'':'ghost';$('#qb').className=k==='y'?'':'ghost';sync()};
+ tv.querySelectorAll('[data-zz]').forEach(r=>{r.oninput=()=>{const k=r.dataset.zz;if(st.qual!==k)qsel(k);W[k].z=+r.value;apply(k)}});
+ tv.querySelectorAll('[data-zm]').forEach(b=>b.onclick=()=>{const k=b.dataset.zm;qsel(k);W[k].z=Math.max(.5,+(W[k].z-.005).toFixed(3));apply(k);sync()});
+ tv.querySelectorAll('[data-zp]').forEach(b=>b.onclick=()=>{const k=b.dataset.zp;qsel(k);W[k].z=Math.min(2.5,+(W[k].z+.005).toFixed(3));apply(k);sync()});
+ $('#qa').onclick=()=>qsel('x');$('#qb').onclick=()=>qsel('y');sync();
+ $('#zr').onclick=()=>{W[st.qual]={z:1,x:0,y:0};apply(st.qual);sync()};
+ const stg=$('#stg');const V={s:1,x:0,y:0};let panMode=false;
+ const clampV=()=>{const r=sl.getBoundingClientRect();V.s=Math.max(1,Math.min(5,V.s));V.x=Math.min(0,Math.max(r.width*(1-V.s),V.x));V.y=Math.min(0,Math.max(r.height*(1-V.s),V.y))};
+ const applyV=()=>{clampV();stg.style.transform=`translate(${V.x}px,${V.y}px) scale(${V.s})`;$('#vzl').textContent=(+V.s.toFixed(1))+'×'};
+ const zoomAt=(ns,cx,cy)=>{const r=sl.getBoundingClientRect();const px=cx-r.left,py=cy-r.top;const k=ns/V.s;V.x=px-(px-V.x)*k;V.y=py-(py-V.y)*k;V.s=ns;applyV()};
+ const ctr=()=>{const r=sl.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+ $('#vm').onclick=()=>zoomAt(Math.max(1,V.s-.5),...ctr());$('#vp').onclick=()=>zoomAt(Math.min(5,V.s+.5),...ctr());
+ $('#vt').onclick=()=>{panMode=!panMode;$('#vt').className=panMode?'':'ghost';$('#vt').textContent=panMode?'✓ Movendo':'Mover tela'};
+ sl.onwheel=e=>{e.preventDefault();zoomAt(Math.max(1,Math.min(5,V.s*(e.deltaY<0?1.15:1/1.15))),e.clientX,e.clientY)};
+ tv.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const[dx,dy]=b.dataset.n.split(',').map(Number);const st2=.25/V.s;W[st.qual].x=+(W[st.qual].x+dx*st2).toFixed(3);W[st.qual].y=+(W[st.qual].y+dy*st2).toFixed(3);apply(st.qual)});
+ const pts=new Map();let p0=null,pin=null;
+ sl.onpointerdown=e=>{sl.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===2){const[a,b]=[...pts.values()];pin={d:Math.hypot(a.x-b.x,a.y-b.y),s:V.s};p0=null}
+  else p0={cx:e.clientX,cy:e.clientY,x:W[st.qual].x,y:W[st.qual].y,vx:V.x,vy:V.y}};
+ sl.onpointermove=e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===2&&pin){const[a,b]=[...pts.values()];zoomAt(pin.s*Math.hypot(a.x-b.x,a.y-b.y)/pin.d,(a.x+b.x)/2,(a.y+b.y)/2);return}
+  if(!p0)return;const r=sl.getBoundingClientRect();
+  if(panMode){V.x=p0.vx+(e.clientX-p0.cx);V.y=p0.vy+(e.clientY-p0.cy);applyV();return}
+  W[st.qual].x=+(p0.x+(e.clientX-p0.cx)/(r.width*V.s)*100).toFixed(3);W[st.qual].y=+(p0.y+(e.clientY-p0.cy)/(r.height*V.s)*100).toFixed(3);apply(st.qual)};
+ const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pin=null;if(!pts.size)p0=null};sl.onpointerup=up;sl.onpointercancel=up;
+ $('#zs').onclick=async()=>{const b=$('#zs');b.disabled=true;$('#zmsg').textContent='Salvando…';
+  try{for(const k of ['x','y']){const f=fo(k),a=W[k];f.aj=a;await db.doc('fotos/'+f.id).update({aj:a})}
+   st.al=false;comparar(tv,s)}catch(err){b.disabled=false;$('#zmsg').textContent='Não consegui salvar: '+(err&&err.message||err)}};
+}
+function modal(t,body,foot){$('#dt').textContent=t;$('#dbody').innerHTML=body;$('#dfoot').innerHTML=foot||'';dlg.showModal()}
+dlg.addEventListener('click',e=>{if(e.target.closest('[data-close]'))dlg.close()});
+dlg.addEventListener('close',()=>{if(db)render()});
+function verFoto(f){
+ modal(`${f.sessao}ª sessão${f.descricao?' · '+f.descricao:''} · ${f.angulo} · ${fmt(f.data)}`,`<img class="big" src="${esc(src(f))}" alt="">`,`<button class="danger" id="del">Apagar foto</button><button class="ghost" data-close>Fechar</button>`);
+ $('#del').onclick=()=>{const b=$('#del');if(b.dataset.ok){db.doc('fotos/'+f.id).delete().then(()=>dlg.close())}else{b.dataset.ok=1;b.textContent='Toque de novo para apagar'}};
+}
+function novoPaciente(p){
+ const e=p&&p.id?p:null;
+ modal(e?'Editar paciente':'Novo paciente',`<div class="f2"><div style="grid-column:1/-1"><label for="pn">Nome completo</label><input id="pn" value="${esc(e?.nome)}"></div>
+ <div><label for="pt">Telefone</label><input id="pt" inputmode="tel" value="${esc(e?.telefone)}"></div><div><label for="pa">Tratamento</label><select id="pa"><option value="">—</option>${AREAS.map(a=>`<option ${e?.area===a?'selected':''}>${a}</option>`).join('')}</select></div><div style="grid-column:1/-1"><label for="po">Observação (aparece embaixo do nome)</label><textarea id="po" rows="2" style="width:100%;box-sizing:border-box;font:inherit" placeholder="Ex.: Não autorizou uso de imagem nas redes sociais">${esc(e?.nota)}</textarea></div></div><p class="note" id="pm"></p>`,
+ `<button class="ghost" data-close>Cancelar</button><button id="ps">Salvar</button>`);
+ $('#ps').onclick=async()=>{const nome=$('#pn').value.trim();if(!nome){$('#pm').textContent='Escreva o nome.';return}
+  const id=e?e.id:slug(nome)||('p'+Date.now());if(!e&&A.some(x=>x.id===id)){$('#pm').textContent='Já existe um paciente com esse nome.';return}
+  await db.doc('pacientes/'+id).set({nome,telefone:$('#pt').value.trim(),area:$('#pa').value,nota:$('#po').value.trim(),destaque:!!e?.destaque,criadoEm:e?.criadoEm||new Date().toISOString()});dlg.close();if(!e)location.hash='p-'+id};
+}
+function dataDoNome(n){let m=n.match(/(20\d\d)[-_.]?(\d\d)[-_.]?(\d\d)/);if(m)return `${m[1]}-${m[2]}-${m[3]}`;m=n.match(/(\d\d)[-_.](\d\d)[-_.](20\d\d)/);if(m)return `${m[3]}-${m[2]}-${m[1]}`;return ''}
+function editaDesc(p,x){if(!x)return;
+ modal(`${x.n}ª sessão · ${fmt(x.data)}`,`<label for="ed">O que foi feito nesta sessão</label><input id="ed" value="${esc(x.desc||descAuto(p.id,x))}" placeholder="Ex.: Radiofrequência, Kit 1, Toxina 50 UI"><p class="note">Vale para todas as fotos desta sessão.</p><p class="note" id="em"></p>`,`<button class="ghost" data-close>Cancelar</button><button id="es">Salvar</button>`);
+ $('#es').onclick=async()=>{const b=$('#es');b.disabled=true;const v=$('#ed').value.trim();
+  try{for(const f of x.fotos)await db.doc('fotos/'+f.id).update({descricao:v});dlg.close()}catch(err){$('#em').textContent='Não consegui salvar: '+(err&&err.message||err);b.disabled=false}}}
+function upload(p,pre){
+ if(!assets){modal('Adicionar fotos','<p>Só quem tem permissão de edição pode enviar fotos. Peça ao Luan para te dar acesso de edição.</p>');return}
+ const s=sessoes(p.id),prox=(pre&&pre.n)||(s.length?s[s.length-1].n:0)+1,pt=(pre&&pre.t)||p.trats[0]||'';
+ modal('Adicionar fotos · '+p.nome,`<div class="f2"><div><label for="us">Sessão nº</label><input id="us" type="number" min="1" value="${prox}"></div><div><label for="ud">Data da sessão</label><input id="ud" type="date" value="${(pre&&pre.d)||today()}"></div>
+ <div style="grid-column:1/-1"><label for="uo">O que foi feito nesta sessão</label><input id="uo" placeholder="Ex.: Radiofrequência, Kit 1, Toxina 50 UI" value="${esc((pre&&pre.o)||'')}"></div>
+ <div style="grid-column:1/-1"><label for="ut">Tratamento</label><select id="ut"><option value="">—</option>${AREAS.map(a=>`<option ${a===pt?'selected':''}>${a}</option>`).join('')}</select></div></div>
+ <label for="uf" class="btn" style="display:inline-block;color:var(--accInk)">Escolher fotos da galeria</label><input id="uf" type="file" accept="image/*" multiple hidden>
+ <p class="note">Pode escolher várias de uma vez. Se as fotos vieram pelo WhatsApp, confira a data acima.</p><div id="ul"></div><div class="prog" hidden><i></i></div><p class="note" id="um"></p>`,
+ `<button class="ghost" data-close>Cancelar</button><button id="ug" disabled>Salvar fotos</button>`);
+ let files=[];
+ $('#uf').onchange=e=>{files=[...e.target.files];if(!files.length)return;
+  if(!(pre&&pre.d)){const d=dataDoNome(files[0].name)||new Date(files[0].lastModified).toLocaleDateString('sv-SE');if(d)$('#ud').value=d}
+  $('#ul').innerHTML=files.map((f,i)=>`<div class="up"><img alt="" data-i="${i}"><small>${esc(f.name)}</small><select data-a="${i}" aria-label="Ângulo">${ANG.map((a,j)=>`<option ${j===Math.min(i,4)?'selected':''}>${a}</option>`).join('')}</select></div>`).join('');
+  files.forEach((f,i)=>{$(`img[data-i="${i}"]`).src=URL.createObjectURL(f)});$('#ug').disabled=false;
+  checaRepetidas()};
+ let hs=[],rep=[];
+ async function checaRepetidas(){const fs=files;$('#ug').disabled=true;$('#um').textContent='Conferindo se alguma foto já foi enviada…';
+  hs=await Promise.all(fs.map(f=>dhash(URL.createObjectURL(f))));const ex=await hashesExistentes();if(fs!==files)return;
+  rep=hs.map((h,i)=>{if(!h)return null;const m=ex.find(e=>dist(e.h,h)<=4);if(m)return 'Essa foto já foi enviada: '+descreve(m.f)+'.';
+   const j=hs.findIndex((o,k)=>k<i&&o&&dist(o,h)<=4);return j>=0?`Repetida nesta seleção (igual à foto ${j+1}).`:null});
+  let n=0;rep.forEach((r,i)=>{if(!r)return;n++;const box=$(`img[data-i="${i}"]`).parentElement;const w=document.createElement('div');w.className='warn';
+   w.innerHTML=`<b>⚠ ${esc(r)}</b><label><input type="checkbox" data-force="${i}"> enviar mesmo assim</label>`;box.appendChild(w)});
+  $('#um').textContent=n?`${n} foto${n>1?'s':''} repetida${n>1?'s':''}: ${n>1?'elas não serão enviadas':'ela não será enviada'}, a menos que você marque “enviar mesmo assim”.`:'';$('#ug').disabled=false}
+ $('#ug').onclick=async()=>{const b=$('#ug');b.disabled=true;const n=+$('#us').value||prox,d=$('#ud').value||today(),pr=$('.prog'),bar=pr.firstChild;pr.hidden=false;
+  const pula=i=>rep[i]&&!$(`[data-force="${i}"]`)?.checked;
+  try{for(let i=0;i<files.length;i++){if(pula(i)){bar.style.width=((i+1)/files.length*100)+'%';continue}$('#um').textContent=`Enviando ${i+1} de ${files.length}…`;
+   const blob=await reduzir(files[i]);const a=await assets.upload(blob);const id=p.id+'-'+n+'-'+Date.now()+'-'+i;if(i===0&&p.virtual){await salvaPac(p,{});p.virtual=false}
+   await db.doc('fotos/'+id).set({pacienteId:p.id,sessao:n,data:d,tratamento:$('#ut').value,descricao:$('#uo').value.trim(),angulo:$(`[data-a="${i}"]`).value,assetId:a.id,phash:hs[i]||null,criadoEm:new Date().toISOString()});
+   bar.style.width=((i+1)/files.length*100)+'%'}
+   dlg.close();tab='linha'}catch(err){$('#um').textContent='Não consegui enviar: '+(err&&err.message||err);b.disabled=false}};
+}
+// assinatura visual da foto (dHash 64 bits): reconhece a mesma foto mesmo reenviada pelo WhatsApp
+function dhash(url){return new Promise(ok=>{const img=new Image();img.crossOrigin='anonymous';img.onload=()=>{try{const c=document.createElement('canvas');c.width=9;c.height=8;const x=c.getContext('2d');x.drawImage(img,0,0,9,8);
+ const d=x.getImageData(0,0,9,8).data,g=[];for(let i=0;i<72;i++)g.push(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114);let h='';
+ for(let y=0;y<8;y++){let v=0;for(let k=0;k<8;k++)v=(v<<1)|(g[y*9+k]>g[y*9+k+1]?1:0);h+=v.toString(16).padStart(2,'0')}ok(h)}catch(e){ok(null)}};img.onerror=()=>ok(null);img.src=url})}
+const dist=(a,b)=>{let n=0;for(let i=0;i<16;i+=2){let v=parseInt(a.substr(i,2),16)^parseInt(b.substr(i,2),16);while(v){n+=v&1;v>>=1}}return n};
+const HC={};
+async function hashesExistentes(){const out=[];await Promise.all(F.map(async f=>{let h=f.phash||HC[f.id];if(!h){h=await dhash(src(f));if(h){HC[f.id]=h;try{await db.doc('fotos/'+f.id).update({phash:h})}catch(e){}}}if(h)out.push({f,h})}));return out}
+function descreve(f){const p=A.find(x=>x.id===f.pacienteId);return `${f.sessao}ª sessão de ${p?p.nome:'outro paciente'} (${f.angulo}, ${fmt(f.data)})`}
+function reduzir(file){return new Promise((ok,no)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,1600/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):no(new Error('imagem inválida')),'image/jpeg',.85)};img.onerror=()=>ok(file);img.src=URL.createObjectURL(file)})}
+
+window.addEventListener('hashchange',render);
+const t=setTimeout(()=>{if(!db){$('#st').textContent='O banco de dados não respondeu. Recarregue a página.'}},10000);
+(async()=>{
+ db=await window.claude?.use?.('db').catch(()=>null)??null;clearTimeout(t);
+ try{assets=await window.claude.use('assets')}catch(e){assets=null}
+ if(!db){render();return}
+ let a=0,b=0;
+ db.collection('pacientes').onSnapshot(sn=>{P=sn.docs.map(d=>({id:d.id,...d.data()}));a=1;if(b)keep()},e=>{app.innerHTML='<p class="status">Erro ao ler pacientes.</p>'});
+ db.collection('fotos').onSnapshot(sn=>{F=sn.docs.map(d=>({id:d.id,...d.data()}));b=1;if(a)keep()},e=>{});
+ db.collection('estoque').onSnapshot(sn=>{E=parseRows(sn.docs.map(d=>d.data()));if(a&&b)keep()},e=>{});
+ function keep(){if(dlg.open&&$('#dbody input[type=file]'))return;render()}
+})();
+}
+</script></body></html>
