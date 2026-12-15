@@ -46,6 +46,7 @@ Hoje a profissional tira a foto em sala, manda no WhatsApp da clínica, baixa no
 - 📅 **LGPD:** termo de consentimento do paciente, controle de quem vê cada foto e exclusão a pedido
 - 📅 Aplicativo de celular para tirar a foto direto no sistema
 - 📅 Planos de assinatura (por clínica ou por número de pacientes)
+- 🚧 **Teste grátis:** "Comece com 15 pacientes grátis para testar", anunciado no site do Lovable (prazo: 15/12/2026)
 
 ## 💡 Fase 4 — Diferenciais (futuro)
 
@@ -70,4 +71,4 @@ Hoje a profissional tira a foto em sala, manda no WhatsApp da clínica, baixa no
 
 ---
 
-*Equipe: Luan e sócio (Homenz Hortolândia) · Projeto do curso de IA · Atualizado em 11/12/2026*
+*Equipe: Luan e sócio (Homenz Hortolândia) · Projeto do curso de IA · Atualizado em 15/12/2026*
