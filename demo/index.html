@@ -238,6 +238,7 @@ window.DEMO=(function(){
 {
 const ANG=['Frente','Topo','Coroa','Lateral esq.','Lateral dir.','Repouso','Testa (surpresa)','Bravo','Sorriso','Outro'];
 const AREAS=['Capilar','Facial','Corporal'];
+const angsDe=t=>t==='Capilar'?ANG.filter(a=>a!=='Frente'):ANG; // capilar não tem foto de frente
 let db=null,assets=null,P=[],F=[],E=[],A=[],cur=null,tab='linha',q='';
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -370,7 +371,7 @@ function resumo(p){const L=estDe(p.id);if(!L.length)return '';
   return `<div><small>${esc(t)} · última em ${fmt(e.data)}</small><b>${esc(big)}</b><small>${esc(sub)}</small></div>`}).join('')}</div>`}
 const fit=f=>f&&f.aj?'':'fit';const tf=f=>{const a=(f&&f.aj)||{};return `transform:translate(${a.x||0}%,${a.y||0}%) scale(${a.z||1})`};
 function comparar(tv,s){
- const angs=ANG.filter(a=>s.some(x=>x.fotos.some(f=>f.angulo===a)));
+ const angs=ANG.filter(a=>s.some(x=>x.fotos.some(f=>f.angulo===a&&!(a==='Frente'&&(f.tratamento||x.trat||cur.area||'Capilar')==='Capilar'))));if(!angs.length)angs.push(...ANG.filter(a=>s.some(x=>x.fotos.some(f=>f.angulo===a))));
  const st=comparar.st&&comparar.st.pid===cur.id?comparar.st:(comparar.st={pid:cur.id,a:angs[0],x:s[0].k,y:s[s.length-1].k,modo:'lado',al:false,qual:'y',fx:null,fy:null,op:50});
  if(!angs.includes(st.a))st.a=angs[0];if(!s.some(z=>z.k===st.x))st.x=s[0].k;if(!s.some(z=>z.k===st.y))st.y=s[s.length-1].k;
  const opt=(v)=>s.map(x=>`<option value="${esc(x.k)}" ${x.k===v?'selected':''}>${x.n}ª${x.trat?' '+esc(x.trat):''} · ${fmt(x.data)}${(d=>d?' · '+esc(d):'')(descDe(cur.id,x))}</option>`).join('');
@@ -469,9 +470,11 @@ function upload(p,pre){
  <p class="note">Pode escolher várias de uma vez. Se as fotos vieram pelo WhatsApp, confira a data acima.</p><div id="ul"></div><div class="prog" hidden><i></i></div><p class="note" id="um"></p>`,
  `<button class="ghost" data-close>Cancelar</button><button id="ug" disabled>Salvar fotos</button>`);
  let files=[];
+ const opA=(i,cur)=>{const L=angsDe($('#ut').value);const def=L[Math.min(i,L===ANG?4:3)];const v=cur&&L.includes(cur)?cur:def;return L.map(a=>`<option ${a===v?'selected':''}>${a}</option>`).join('')};
+ $('#ut').onchange=()=>document.querySelectorAll('#ul select[data-a]').forEach(sel=>{sel.innerHTML=opA(+sel.dataset.a,sel.value)});
  $('#uf').onchange=e=>{files=[...e.target.files];if(!files.length)return;
   if(!(pre&&pre.d)){const d=dataDoNome(files[0].name)||new Date(files[0].lastModified).toLocaleDateString('sv-SE');if(d)$('#ud').value=d}
-  $('#ul').innerHTML=files.map((f,i)=>`<div class="up"><img alt="" data-i="${i}"><small>${esc(f.name)}</small><select data-a="${i}" aria-label="Ângulo">${ANG.map((a,j)=>`<option ${j===Math.min(i,4)?'selected':''}>${a}</option>`).join('')}</select></div>`).join('');
+  $('#ul').innerHTML=files.map((f,i)=>`<div class="up"><img alt="" data-i="${i}"><small>${esc(f.name)}</small><select data-a="${i}" aria-label="Ângulo">${opA(i)}</select></div>`).join('');
   files.forEach((f,i)=>{$(`img[data-i="${i}"]`).src=URL.createObjectURL(f)});$('#ug').disabled=false;
   checaRepetidas()};
  let hs=[],rep=[];
