@@ -111,25 +111,125 @@ button.starb{background:var(--card2);color:var(--ink);border:1px solid var(--lin
 .kit b{background:var(--acc);color:var(--accInk);font:600 13px Jost;padding:2px 9px;border-radius:6px}
 .lock{max-width:420px;margin:30px auto;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}.lock .ic{font-size:40px}.lock input{margin:10px 0}.chk{display:flex;gap:8px;align-items:flex-start;font-size:15px;color:var(--ink)}.chk input{width:auto;min-height:0;margin-top:4px}
 .pnota{margin:6px 0 10px;padding:8px 12px;border-radius:10px;background:#fde8e8;border:1px solid #f1a5a5;color:#8a1c1c;font-weight:600;font-size:14px}.pnota-i{color:#d93025}
+.sairbtn{margin-left:auto;background:#ffffff1f;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:7px 14px;font:600 14px system-ui,sans-serif;cursor:pointer}
+.clin .nomecl{font:700 17px Jost,system-ui,sans-serif;letter-spacing:.01em}
+.aviso{background:#fff7d6;color:#5a4500;border-bottom:1px solid #f0d98a;padding:10px 16px;text-align:center;font:500 14px/1.4 system-ui,sans-serif}
+#gate{position:fixed;inset:0;z-index:50;overflow:auto;background:radial-gradient(120% 90% at 20% 0%,#1f4dff,#0a2ddb 45%,#061b86);display:flex;align-items:center;justify-content:center;padding:24px 16px;font-family:system-ui,sans-serif}
+#gate[hidden]{display:none}
+#gate .gbox{width:100%;max-width:420px;background:#fff;border-radius:22px;padding:28px 24px 24px;box-shadow:0 24px 60px #02104a66;margin:auto}
+#gate .gtop{display:flex;align-items:center;gap:12px;margin-bottom:6px}#gate .gtop img{width:52px;height:52px;border-radius:13px}
+#gate .gb{font:700 28px Jost,system-ui,sans-serif;color:#0a2ddb}#gate .gb span{color:#11b98a}
+#gate .gs{color:#4a5578;font-size:15px;margin:2px 0 18px}
+#gate .tabs{display:flex;background:#eef2ff;border-radius:12px;padding:4px;margin-bottom:6px}
+#gate .tabs button{flex:1;border:0;background:none;padding:10px;border-radius:9px;font:600 15px system-ui,sans-serif;color:#3a4670;cursor:pointer}
+#gate .tabs button.on{background:#fff;color:#0a2ddb;box-shadow:0 1px 4px #0a2ddb22}
+#gate label{display:block;font:600 13px system-ui,sans-serif;color:#2b3555;margin:12px 0 5px}
+#gate input{width:100%;box-sizing:border-box;border:1.5px solid #d5dcf0;border-radius:11px;padding:12px;font:16px system-ui,sans-serif}
+#gate input:focus{outline:none;border-color:#0a2ddb}
+#gate .go{width:100%;margin-top:16px;border:0;border-radius:12px;padding:14px;background:#0a2ddb;color:#fff;font:700 16px system-ui,sans-serif;cursor:pointer}
+#gate .msg{min-height:20px;color:#c0262d;font-size:14px;margin-top:10px}
+#gate .demo{margin-top:8px;border-top:1px solid #e6eaf5;padding-top:14px;font-size:14px;color:#3a4670;line-height:1.5}
+#gate .demo button{margin-top:8px;width:100%;border:1.5px solid #0a2ddb;background:#fff;color:#0a2ddb;border-radius:12px;padding:11px;font:700 15px system-ui,sans-serif;cursor:pointer}
+#gate .nota{font-size:12.5px;color:#6a7392;margin-top:12px;line-height:1.45}
 </style></head><body>
-<header><div class="hrow"><div class="evo"><img src="evolumed-icon.png" alt="" class="evoic"><div><div class="brand">Evolu<span class="med">Med</span></div><div class="sub">Fotos de evolução</div></div></div><div class="sep"></div><div class="clin"><img src="logo.png" alt="Homenz" class="logo"><div class="sub" style="color:#ffd76a;font-weight:700;letter-spacing:.04em">CÓPIA CONTROLADA</div></div></div></header>
-<div style="background:#fff7d6;color:#5a4500;border-bottom:1px solid #f0d98a;padding:10px 16px;text-align:center;font:500 14px/1.4 system-ui,sans-serif">🔒 <b>Cópia controlada do EvoluMed</b> para avaliação, com 4 pacientes que autorizaram o uso de imagem. Pode testar à vontade: nenhuma alteração fica salva. Paciente bloqueado (Luan Sampaio, fotos ilustrativas): senha <b>1234</b>.</div><main class="wrap" id="app"><p class="status" id="st">Carregando…</p></main>
+<header><div class="hrow"><div class="evo"><img src="evolumed-icon.png" alt="" class="evoic"><div><div class="brand">Evolu<span class="med">Med</span></div><div class="sub">Fotos de evolução</div></div></div><div class="sep"></div><div class="clin" id="clin"></div><button id="sair" class="sairbtn" hidden>Sair</button></div></header>
+<div id="aviso" class="aviso" hidden></div><main class="wrap" id="app"><p class="status" id="st">Carregando…</p></main>
 
 <dialog id="dlg"><div class="dh"><h3 id="dt"></h3><button class="ghost" data-close>Fechar</button></div><div class="db" id="dbody"></div><div class="df" id="dfoot"></div></dialog>
 
+<div id="gate" hidden><div class="gbox">
+ <div class="gtop"><img src="evolumed-icon.png" alt=""><div class="gb">Evolu<span>Med</span></div></div>
+ <div class="gs">Fotos de evolução dos seus pacientes, organizadas sozinhas.</div>
+ <div class="tabs"><button id="tEnt" class="on">Entrar</button><button id="tCri">Criar conta</button></div>
+ <form id="fEnt">
+  <label for="eEm">E-mail</label><input id="eEm" type="email" autocomplete="username" required>
+  <label for="eSe">Senha</label><input id="eSe" type="password" autocomplete="current-password" required>
+  <button class="go" type="submit">Entrar</button>
+ </form>
+ <form id="fCri" hidden>
+  <label for="cCl">Nome da clínica</label><input id="cCl" required maxlength="60" placeholder="Ex.: Clínica Bella Pele">
+  <label for="cNo">Seu nome</label><input id="cNo" required maxlength="60">
+  <label for="cEm">E-mail</label><input id="cEm" type="email" autocomplete="username" required>
+  <label for="cSe">Senha (mínimo 6 caracteres)</label><input id="cSe" type="password" autocomplete="new-password" minlength="6" required>
+  <label for="cS2">Repita a senha</label><input id="cS2" type="password" autocomplete="new-password" required>
+  <button class="go" type="submit">Criar conta e começar</button>
+  <div class="nota">Teste grátis: comece com até 15 pacientes. Nesta versão de demonstração, a conta e as fotos ficam guardadas só neste navegador.</div>
+ </form>
+ <div class="msg" id="gMsg" role="alert"></div>
+ <div class="demo"><b>Quer ver funcionando com pacientes reais?</b><br>Conta de teste: <b>teste@evolumed.com.br</b> · senha <b>evolumed2026</b>
+  <button id="gDemo" type="button">Entrar na conta de teste</button></div>
+</div></div>
 <script>
 window.DEMO=(function(){
- const st={pacientes:new Map(),fotos:new Map(),estoque:new Map(),config:new Map()};const subs={};const up={};
+ const COLS=['pacientes','fotos','estoque','config'];
+ const st={};COLS.forEach(c=>st[c]=new Map());const subs={};const up={};
+ const DEMO_EMAIL='teste@evolumed.com.br',DEMO_SENHA='evolumed2026';
+ let ACC=null;
+ // ---- armazenamento no navegador (IndexedDB para dados e fotos)
+ const idb=new Promise((ok,no)=>{try{const r=indexedDB.open('evolumed',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('blobs')};r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)}catch(e){ok(null)}});
+ const op=async(store,mode,fn)=>{const d=await idb;if(!d)return null;return new Promise((ok,no)=>{const tx=d.transaction(store,mode);const q=fn(tx.objectStore(store));tx.oncomplete=()=>ok(q&&q.result);tx.onerror=()=>no(tx.error)})};
+ const kvGet=k=>op('kv','readonly',s=>s.get(k)),kvPut=(k,v)=>op('kv','readwrite',s=>s.put(v,k));
+ const blobGet=k=>op('blobs','readonly',s=>s.get(k)),blobPut=(k,v)=>op('blobs','readwrite',s=>s.put(v,k));
+ const save=c=>{if(ACC&&!ACC.demo)kvPut(ACC.key+':'+c,[...st[c].entries()]).catch(()=>{})};
+ // ---- contas (senha guardada só como hash com sal)
+ const contas=()=>{try{return JSON.parse(localStorage.getItem('evolumed:contas')||'{}')}catch(e){return{}}};
+ const salvaContas=o=>{try{localStorage.setItem('evolumed:contas',JSON.stringify(o));return true}catch(e){return false}};
+ const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+ const hash=async(salt,pw)=>hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pw)));
+ const norm=e=>String(e||'').trim().toLowerCase();
+ let gate;const logged=new Promise(r=>gate=r);
+ const $g=id=>document.getElementById(id),msg=t=>{$g('gMsg').textContent=t||''};
+ function entrar(acc){ACC=acc;try{sessionStorage.setItem('evolumed:sessao',acc.demo?'demo':acc.email)}catch(e){}$g('gate').hidden=true;cabecalho();gate(acc)}
+ function cabecalho(){
+  const cl=$g('clin'),av=$g('aviso');
+  if(ACC.demo){cl.innerHTML='<img src="logo.png" alt="Homenz Hortolândia" class="logo"><div class="sub" style="color:#ffd76a;font-weight:700;letter-spacing:.04em">CONTA DE TESTE</div>';
+   av.innerHTML='🔒 <b>Conta de teste do EvoluMed</b>, com 4 pacientes que autorizaram o uso de imagem. Pode testar à vontade: nenhuma alteração fica salva. Paciente bloqueado (Luan Sampaio, fotos ilustrativas): senha <b>1234</b>.'}
+  else{cl.innerHTML='';const n=document.createElement('div');n.className='nomecl';n.textContent=ACC.clinica;const sb=document.createElement('div');sb.className='sub';sb.textContent=ACC.nome;cl.append(n,sb);
+   av.textContent='Versão de demonstração: sua conta e suas fotos ficam guardadas só neste navegador. Teste grátis com até 15 pacientes.'}
+  av.hidden=false;$g('sair').hidden=false}
+ function telaLogin(){const g=$g('gate');g.hidden=false;
+  const tab=t=>{$g('tEnt').classList.toggle('on',t==='e');$g('tCri').classList.toggle('on',t==='c');$g('fEnt').hidden=t!=='e';$g('fCri').hidden=t!=='c';msg('')};
+  $g('tEnt').onclick=()=>tab('e');$g('tCri').onclick=()=>tab('c');
+  $g('gDemo').onclick=()=>entrar({demo:true});
+  $g('fEnt').onsubmit=async ev=>{ev.preventDefault();const em=norm($g('eEm').value),pw=$g('eSe').value;
+   if(em===DEMO_EMAIL&&pw===DEMO_SENHA)return entrar({demo:true});
+   const c=contas()[em];if(!c||(await hash(c.salt,pw))!==c.hash)return msg('E-mail ou senha incorretos.');
+   entrar({email:em,key:'acc:'+em,clinica:c.clinica,nome:c.nome})};
+  $g('fCri').onsubmit=async ev=>{ev.preventDefault();const em=norm($g('cEm').value),pw=$g('cSe').value,cl=$g('cCl').value.trim(),no=$g('cNo').value.trim();
+   if(!cl||!no)return msg('Preencha o nome da clínica e o seu nome.');
+   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return msg('Digite um e-mail válido.');
+   if(pw.length<6)return msg('A senha precisa ter pelo menos 6 caracteres.');
+   if(pw!==$g('cS2').value)return msg('As duas senhas não são iguais.');
+   if(em===DEMO_EMAIL)return msg('Esse e-mail é da conta de teste. Use outro.');
+   const all=contas();if(all[em])return msg('Já existe uma conta com esse e-mail neste navegador. Use "Entrar".');
+   const salt=hex(crypto.getRandomValues(new Uint8Array(16)));all[em]={clinica:cl,nome:no,salt,hash:await hash(salt,pw),criada:Date.now()};
+   if(!salvaContas(all))return msg('Este navegador não deixou salvar a conta (modo anônimo?).');
+   entrar({email:em,key:'acc:'+em,clinica:cl,nome:no})};
+ }
+ document.addEventListener('DOMContentLoaded',()=>{
+  $g('sair').onclick=()=>{try{sessionStorage.removeItem('evolumed:sessao')}catch(e){}location.hash='';location.reload()};
+  let s=null;try{s=sessionStorage.getItem('evolumed:sessao')}catch(e){}
+  if(s==='demo')return entrar({demo:true});
+  if(s){const c=contas()[s];if(c)return entrar({email:s,key:'acc:'+s,clinica:c.clinica,nome:c.nome})}
+  telaLogin()});
+ // ---- carrega os dados da conta
  const snap=c=>({docs:[...st[c].entries()].map(([id,v])=>({id,data:()=>JSON.parse(JSON.stringify(v)),exists:true}))});
  const fire=c=>(subs[c]||[]).forEach(cb=>{try{cb(snap(c))}catch(e){}});
- const loaded=fetch('data.json').then(r=>r.json()).then(d=>{for(const c of ['pacientes','fotos','config'])for(const x of d[c]||[])st[c].set(x.id,x.data)});
+ const loaded=logged.then(async acc=>{
+  if(acc.demo){const d=await fetch('data.json').then(r=>r.json());for(const c of ['pacientes','fotos','config'])for(const x of d[c]||[])st[c].set(x.id,x.data);return}
+  for(const c of COLS){const v=await kvGet(acc.key+':'+c).catch(()=>null);if(v)for(const[id,data]of v)st[c].set(id,data)}
+  for(const f of st.fotos.values()){const id=f.assetId;if(id&&id.startsWith('idb:')&&!up[id]){const b=await blobGet(acc.key+':'+id).catch(()=>null);if(b)up[id]=URL.createObjectURL(b)}}
+ });
+ const LIM=15;
  const db={collection:c=>({onSnapshot:(cb)=>{(subs[c]=subs[c]||[]).push(cb);loaded.then(()=>cb(snap(c)));return()=>{}}}),
   doc:p=>{const [c,id]=p.split('/');st[c]=st[c]||new Map();return{
    get:async()=>{await loaded;const v=st[c].get(id);return{exists:!!v,data:()=>v}},
-   set:async v=>{st[c].set(id,JSON.parse(JSON.stringify(v)));fire(c)},
-   update:async v=>{st[c].set(id,{...(st[c].get(id)||{}),...JSON.parse(JSON.stringify(v))});fire(c)},
-   delete:async()=>{st[c].delete(id);fire(c)}}}};
- const assets={upload:async blob=>{const id='up'+Date.now()+Math.random().toString(36).slice(2,7);up[id]=URL.createObjectURL(blob);return{id}}};
+   set:async v=>{if(c==='pacientes'&&ACC&&!ACC.demo&&!st[c].has(id)&&st[c].size>=LIM){alert('O teste grátis vai até '+LIM+' pacientes.');throw new Error('limite')}
+    st[c].set(id,JSON.parse(JSON.stringify(v)));fire(c);save(c)},
+   update:async v=>{st[c].set(id,{...(st[c].get(id)||{}),...JSON.parse(JSON.stringify(v))});fire(c);save(c)},
+   delete:async()=>{st[c].delete(id);fire(c);save(c)}}}};
+ const assets={upload:async blob=>{const id='idb:'+Date.now()+Math.random().toString(36).slice(2,7);up[id]=URL.createObjectURL(blob);
+  if(ACC&&!ACC.demo)await blobPut(ACC.key+':'+id,blob);return{id}}};
  return {ready:loaded.then(()=>db),assets,up};
 })();
 </script><script>
@@ -452,7 +552,7 @@ function reduzir(file){return new Promise((ok,no)=>{const img=new Image();img.on
  c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):no(new Error('imagem inválida')),'image/jpeg',.85)};img.onerror=()=>ok(file);img.src=URL.createObjectURL(file)})}
 
 window.addEventListener('hashchange',render);
-const t=setTimeout(()=>{if(!db){$('#st').textContent='O banco de dados não respondeu. Recarregue a página.'}},10000);
+const t=setTimeout(()=>{if(!db&&document.getElementById('gate').hidden){$('#st').textContent='O banco de dados não respondeu. Recarregue a página.'}},10000);
 (async()=>{
  db=await DEMO.ready;clearTimeout(t);assets=DEMO.assets;
  if(!db){render();return}
