@@ -412,6 +412,15 @@ async function cabeca(f){
  if(rows.length<10||area<N*.08)return null;
  const ws=rows.map(r=>r[1]).sort((a,b)=>a-b),wm=ws[Math.floor(ws.length*.9)],sel=rows.filter(r=>r[1]>=.9*wm);
  const med=a=>{a=a.slice().sort((x,y)=>x-y);return a[Math.floor(a.length/2)]};
+ // melhor círculo dentro da área achada: pega a cabeça e ignora ombro, camiseta e mão grudados
+ {const k=2,mw=Math.floor(w/k),mh=Math.floor(h/k),M=new Uint8Array(mw*mh);for(let y=0;y<mh;y++)for(let x=0;x<mw;x++)M[y*mw+x]=comp[(y*k)*w+x*k];
+  const PS=new Int32Array(mh*(mw+1));for(let y=0;y<mh;y++)for(let x=0;x<mw;x++)PS[y*(mw+1)+x+1]=PS[y*(mw+1)+x]+M[y*mw+x];
+  let best=null,bs=-1e9;for(let R=Math.round(mw*.22);R<=Math.round(mw*.6);R+=2)for(let cy=0;cy<mh;cy+=2)for(let cx=Math.round(mw*.15);cx<=Math.round(mw*.85);cx+=2){
+   let sc=0;const y1=Math.max(0,cy-R),y2=Math.min(mh-1,cy+R);for(let y=y1;y<=y2;y++){const dx=Math.floor(Math.sqrt(R*R-(y-cy)**2)),x1=Math.max(0,cx-dx),x2=Math.min(mw-1,cx+dx);
+    for(let x=x1;x<=x2;x++)sc+=M[y*mw+x]?1:-2;sc-=2*((cx-dx<0?-(cx-dx):0)+(cx+dx>mw-1?cx+dx-mw+1:0))}
+   {const xa=Math.max(0,cx-R),xb=Math.min(mw,cx+R);let g=0;for(let y=cy-R-1;y>=0;y--){if(PS[y*(mw+1)+xb]-PS[y*(mw+1)+xa]>=1.2*R)g++;else break}sc-=3*R*g}
+   if(cy-R<0)sc-=2*R*(R-cy)*0.5;if(cy+R>mh-1)sc-=2*R*(cy+R-mh+1)*0.5;if(sc>bs){bs=sc;best=[cx,cy,R]}}
+  if(best&&bs>0)return{u:(best[0]*k+k/2)/w,v:(best[1]*k+k/2)/h,w:2*best[2]*k/w,iw,ih}}
  return{u:med(sel.map(r=>r[2]))/w,v:med(sel.map(r=>r[0]))/h,w:wm/w,iw,ih}}
 function ajDe(d){const s=Math.max(3/d.iw,4/d.ih),px=(d.u*d.iw*s-(d.iw*s-3)/2)/3,py=(d.v*d.ih*s-(d.ih*s-4)/2)/4,wf=d.w*d.iw*s/3;
  const z=Math.min(2.2,Math.max(.8,.95/wf)),r=v=>Math.round(v*1000)/1000;return{x:r(-z*(px-.5)*100),y:r(-z*(py-.5)*100),z:r(z),auto:true}}
