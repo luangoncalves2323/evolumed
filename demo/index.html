@@ -132,8 +132,15 @@ button.starb{background:var(--card2);color:var(--ink);border:1px solid var(--lin
 #gate .demo button{margin-top:8px;width:100%;border:1.5px solid #0a2ddb;background:#fff;color:#0a2ddb;border-radius:12px;padding:11px;font:700 15px system-ui,sans-serif;cursor:pointer}
 #gate .nota{font-size:12.5px;color:#6a7392;margin-top:12px;line-height:1.45}
 @media(max-width:560px){.slider .tag{font-size:11px;padding:4px 8px}.slider:not(.hz) .tag.bb{top:auto;bottom:10px}}
+.vbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0 0 16px;border:0;border-radius:12px;padding:12px;background:linear-gradient(90deg,#11b98a,#5ef5be);color:#06183d;font:700 15px system-ui,sans-serif;cursor:pointer}
+.hvid{background:#5ef5be;color:#06183d;border:0;border-radius:10px;padding:7px 12px;font:700 14px system-ui,sans-serif;cursor:pointer}
+#vmod{position:fixed;inset:0;z-index:60;background:#020a2ee6;display:flex;align-items:center;justify-content:center;padding:16px}
+#vmod[hidden]{display:none}
+#vmod .vb{width:100%;max-width:960px}
+#vmod video{width:100%;max-height:80vh;border-radius:14px;background:#000;display:block}
+#vmod .vx{display:block;margin:0 0 10px auto;background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:8px 14px;font:600 15px system-ui,sans-serif;cursor:pointer}
 </style></head><body>
-<header><div class="hrow"><div class="evo"><img src="evolumed-icon.png" alt="" class="evoic"><div><div class="brand">Evolu<span class="med">Med</span></div><div class="sub">Fotos de evolução</div></div></div><div class="sep"></div><div class="clin" id="clin"></div><button id="sair" class="sairbtn" hidden>Sair</button></div></header>
+<header><div class="hrow"><div class="evo"><img src="evolumed-icon.png" alt="" class="evoic"><div><div class="brand">Evolu<span class="med">Med</span></div><div class="sub">Fotos de evolução</div></div></div><div class="sep"></div><div class="clin" id="clin"></div><button id="hVid" class="hvid sairbtn" hidden>▶ Conheça o app</button><button id="sair" class="sairbtn" style="margin-left:8px" hidden>Sair</button></div></header>
 <div id="aviso" class="aviso" hidden></div><main class="wrap" id="app"><p class="status" id="st">Carregando…</p></main>
 
 <dialog id="dlg"><div class="dh"><h3 id="dt"></h3><button class="ghost" data-close>Fechar</button></div><div class="db" id="dbody"></div><div class="df" id="dfoot"></div></dialog>
@@ -142,6 +149,7 @@ button.starb{background:var(--card2);color:var(--ink);border:1px solid var(--lin
  <img class="gmasc" src="mascotes.png" alt="Capilar, odonto, facial, barba e depilação">
  <div class="gb">Evolu<span>Med</span></div>
  <div class="gs">Fotos de evolução dos seus pacientes, organizadas sozinhas.</div>
+ <button type="button" class="vbtn" id="gVid">▶ Conheça o EvoluMed em vídeo</button>
  <div class="tabs"><button id="tEnt" class="on">Entrar</button><button id="tCri">Criar conta</button></div>
  <form id="fEnt">
   <label for="eEm">E-mail</label><input id="eEm" type="email" autocomplete="username" required>
@@ -161,6 +169,13 @@ button.starb{background:var(--card2);color:var(--ink);border:1px solid var(--lin
  <div class="demo"><b>Quer ver funcionando com pacientes reais?</b><br>Conta de teste: <b>teste@evolumed.com.br</b> · senha <b>evolumed2026</b>
   <button id="gDemo" type="button">Entrar na conta de teste</button></div>
 </div></div>
+<div id="vmod" hidden><div class="vb"><button class="vx" id="vX" type="button">Fechar ✕</button><video id="vV" controls playsinline preload="none" poster="apresentacao.jpg" src="apresentacao.mp4"></video></div></div>
+<script>
+(()=>{const m=document.getElementById('vmod'),v=document.getElementById('vV');
+ const abre=()=>{m.hidden=false;v.currentTime=0;v.play().catch(()=>{})},fecha=()=>{v.pause();m.hidden=true};
+ document.getElementById('gVid').onclick=abre;document.getElementById('hVid').onclick=abre;document.getElementById('vX').onclick=fecha;
+ m.onclick=e=>{if(e.target===m)fecha()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)fecha()});})();
+</script>
 <script>
 window.DEMO=(function(){
  const COLS=['pacientes','fotos','estoque','config'];
@@ -188,7 +203,7 @@ window.DEMO=(function(){
    av.innerHTML='🔒 <b>Conta de teste do EvoluMed</b>, com 4 pacientes que autorizaram o uso de imagem. Pode testar à vontade: nenhuma alteração fica salva. Paciente bloqueado (Luan Sampaio, fotos ilustrativas): senha <b>1234</b>.'}
   else{cl.innerHTML='';const n=document.createElement('div');n.className='nomecl';n.textContent=ACC.clinica;const sb=document.createElement('div');sb.className='sub';sb.textContent=ACC.nome;cl.append(n,sb);
    av.textContent='Versão de demonstração: sua conta e suas fotos ficam guardadas só neste navegador. Teste grátis com até 15 pacientes.'}
-  av.hidden=false;$g('sair').hidden=false}
+  av.hidden=false;$g('sair').hidden=false;$g('hVid').hidden=false}
  function telaLogin(){const g=$g('gate');g.hidden=false;
   const tab=t=>{$g('tEnt').classList.toggle('on',t==='e');$g('tCri').classList.toggle('on',t==='c');$g('fEnt').hidden=t!=='e';$g('fCri').hidden=t!=='c';msg('')};
   $g('tEnt').onclick=()=>tab('e');$g('tCri').onclick=()=>tab('c');
