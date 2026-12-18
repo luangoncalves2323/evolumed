@@ -537,6 +537,10 @@ function upload(p,pre){
  $('#ut').onchange=()=>document.querySelectorAll('#ul select[data-a]').forEach(sel=>{sel.innerHTML=opA(+sel.dataset.a,sel.value)});
  $('#uf').onchange=e=>{files=[...e.target.files];if(!files.length)return;
   if(!(pre&&pre.d)){const d=dataDoNome(files[0].name)||new Date(files[0].lastModified).toLocaleDateString('sv-SE');if(d)$('#ud').value=d}
+  {const ks=files.map(f=>sesNome(f.name)),tudo=ks.every(k=>k),algum=ks.some(k=>k),us=$('#us'),ud=$('#ud');
+   if(algum){const k0=ks.find(k=>k),f0=files[ks.indexOf(k0)],d0=dataDoNome(f0.name);us.value=k0;if(d0)ud.value=d0}
+   us.disabled=ud.disabled=tudo;let nt=$('#uauto');if(!nt){nt=document.createElement('p');nt.id='uauto';nt.className='note';nt.style.cssText='color:var(--acc,#11b98a);font-weight:700;margin:6px 0 0';$('#ud').closest('.f2').after(nt)}
+   nt.textContent=tudo?'✓ Sessão e data preenchidas automaticamente pelo nome de cada foto.':algum?'✓ Algumas fotos já trazem a sessão e a data no nome. As outras usam os campos acima.':''}
   $('#ul').innerHTML=files.map((f,i)=>`<div class="up"><img alt="" data-i="${i}"><small>${esc(f.name)}</small>${(k=>k?`<small style="color:var(--acc,#11b98a);font-weight:700">${k}ª sessão${(d=>d?' · '+fmt(d):'')(dataDoNome(f.name))}</small>`:'')(sesNome(f.name))}<select data-a="${i}" aria-label="Ângulo">${opA(i)}</select></div>`).join('');
   files.forEach((f,i)=>{$(`img[data-i="${i}"]`).src=URL.createObjectURL(f)});$('#ug').disabled=false;
   checaRepetidas()};
