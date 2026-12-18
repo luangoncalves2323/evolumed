@@ -145,6 +145,7 @@ button.starb{background:var(--card2);color:var(--ink);border:1px solid var(--lin
 #gate .nichos img{width:100%;max-width:46px;border-radius:9px}
 #gate .nichos button.on{border-color:#0a2ddb;background:#eef2ff;color:#0a2ddb}
 #gate a.gplan{display:block;text-align:center;margin-top:14px;padding-top:12px;border-top:1px solid #e6eaf5;color:#11906d;font:600 14px system-ui,sans-serif;text-decoration:none}#gate a.gplan:hover{text-decoration:underline}
+.impt{margin:6px 0 0 6px;border:0;border-radius:9px;padding:6px 12px;background:#0a2ddb;color:#fff;font:700 13.5px system-ui,sans-serif;cursor:pointer}.impt:disabled{opacity:.7}
 </style></head><body>
 <header><div class="hrow"><div class="evo"><img src="evolumed-icon.png" alt="" class="evoic"><div><div class="brand">Evolu<span class="med">Med</span></div><div class="sub">Fotos de evolução</div></div></div><div class="sep"></div><div class="clin" id="clin"></div><button id="hVid" class="hvid sairbtn" hidden>▶ Conheça o app</button><button id="sair" class="sairbtn" style="margin-left:8px" hidden>Sair</button></div></header>
 <div id="aviso" class="aviso" hidden></div><main class="wrap" id="app"><p class="status" id="st">Carregando…</p></main>
@@ -176,8 +177,7 @@ button.starb{background:var(--card2);color:var(--ink);border:1px solid var(--lin
  <div class="msg" id="gMsg" role="alert"></div>
  <div class="demo"><b>Quer ver funcionando com pacientes reais?</b><br>Conta de teste: <b>teste@evolumed.com.br</b> · senha <b>evolumed2026</b>
   <button id="gDemo" type="button">Entrar na conta de teste</button>
-  <a class="gzip" href="fotos-teste-claudio-ricardo.zip" download>⬇ Baixar fotos de teste (paciente Cláudio Ricardo)</a>
-  <div class="nota">8 fotos feitas com IA: 1ª sessão (10/06) e 6ª sessão (10/12), em topo, coroa e laterais. Para testar a importação: crie a conta da sua clínica ou entre na de teste, cadastre o paciente "Cláudio Ricardo", clique em Adicionar fotos e envie as 4 da 1ª sessão com Sessão nº 1 e Tratamento Capilar. Depois envie as 4 da 6ª com Sessão nº 6.</div></div>
+  <div class="nota">Dentro do app, toque em <b>📸 Importar fotos de teste</b> para ver o EvoluMed organizando um paciente novo (fictício, feito com IA).</div></div></div>
  <a class="gplan" href="https://glowframe-patient-stories.lovable.app" target="_blank" rel="noopener">Conheça os planos e o teste grátis →</a>
 </div></div>
 <div id="vmod" hidden><div class="vb"><button class="vx" id="vX" type="button">Fechar ✕</button><video id="vV" controls playsinline preload="none" poster="apresentacao.jpg" src="apresentacao.mp4"></video></div></div>
@@ -211,9 +211,9 @@ window.DEMO=(function(){
  function cabecalho(){
   const cl=$g('clin'),av=$g('aviso');
   if(ACC.demo){cl.innerHTML='<img src="logo.png" alt="Homenz Hortolândia" class="logo"><div class="sub" style="color:#ffd76a;font-weight:700;letter-spacing:.04em">CONTA DE TESTE</div>';
-   av.innerHTML='🔒 <b>Conta de teste do EvoluMed</b>, com 4 pacientes que autorizaram o uso de imagem. Pode testar à vontade: nenhuma alteração fica salva. Paciente bloqueado (Luan Sampaio, fotos ilustrativas): senha <b>1234</b>. <a href="fotos-teste-claudio-ricardo.zip" download style="color:#0a2ddb;font-weight:700">⬇ Baixar fotos de teste para importar</a>'}
+   av.innerHTML='🔒 <b>Conta de teste do EvoluMed</b>, com 4 pacientes que autorizaram o uso de imagem. Pode testar à vontade: nenhuma alteração fica salva. Paciente bloqueado (Luan Sampaio, fotos ilustrativas): senha <b>1234</b>. <button class="impt" onclick="importaTeste(this)">📸 Importar fotos de teste</button>'}
   else{cl.innerHTML='';const n=document.createElement('div');n.className='nomecl';n.textContent=ACC.clinica;const sb=document.createElement('div');sb.className='sub';sb.textContent=ACC.nome;cl.append(n,sb);
-   av.innerHTML='Versão de demonstração: sua conta e suas fotos ficam guardadas só neste navegador. Teste grátis com até 15 pacientes. <a href="fotos-teste-claudio-ricardo.zip" download style="color:#0a2ddb;font-weight:700">⬇ Baixar fotos de teste</a>'}
+   av.innerHTML='Versão de demonstração: sua conta e suas fotos ficam guardadas só neste navegador. Teste grátis com até 15 pacientes. <button class="impt" onclick="importaTeste(this)">📸 Importar fotos de teste</button>'}
   {const N=['capilar','odonto','facial','barba','depilacao'],ic=document.querySelector('header .evoic');if(ic&&!ACC.demo&&N.includes(ACC.nicho)){ic.src='nicho-'+ACC.nicho+'.png';try{document.querySelector('link[rel~=icon]')&&(document.querySelector('link[rel~=icon]').href=ic.src)}catch(e){}}}
   av.hidden=false;$g('sair').hidden=false;$g('hVid').hidden=false}
  function telaLogin(){const g=$g('gate');g.hidden=false;
@@ -262,6 +262,20 @@ window.DEMO=(function(){
   if(ACC&&!ACC.demo)await blobPut(ACC.key+':'+id,blob);return{id}}};
  return {ready:loaded.then(()=>db),assets,up};
 })();
+window.importaTeste=async function(btn){
+ const db=await DEMO.ready,id='claudio-ricardo',ja=await db.doc('pacientes/'+id).get();
+ if(ja.exists){location.hash='p-'+id;return}
+ const T=btn.textContent;btn.disabled=true;
+ const L=[[1,'2026-06-10'],[6,'2026-12-10']],A=[['topo','Topo'],['coroa','Coroa'],['lateral-esq','Lateral esq.'],['lateral-dir','Lateral dir.']];
+ try{
+  await db.doc('pacientes/'+id).set({nome:'Cláudio Ricardo',telefone:'',area:'Capilar',nota:'Paciente fictício para teste. Fotos feitas com IA.',privado:false,destaque:false,criadoEm:new Date().toISOString()});
+  let n=0;for(const[ses,d]of L)for(const[a,ang]of A){n++;btn.textContent='Importando foto '+n+' de 8…';
+   const b=await fetch('fotos-teste/claudio-s'+ses+'-'+a+'.jpg').then(r=>{if(!r.ok)throw new Error('foto');return r.blob()});
+   const up=await DEMO.assets.upload(b);
+   await db.doc('fotos/'+id+'-s'+ses+'-'+a).set({pacienteId:id,sessao:ses,data:d,tratamento:'Capilar',descricao:'',angulo:ang,assetId:up.id,phash:null,criadoEm:new Date().toISOString()})}
+  btn.textContent='✓ Pronto';location.hash='p-'+id;setTimeout(()=>{btn.textContent=T;btn.disabled=false},1500)
+ }catch(e){btn.textContent='Não deu certo, tente de novo';btn.disabled=false}};
+
 </script><script>
 {
 const ANG=['Frente','Topo','Coroa','Lateral esq.','Lateral dir.','Repouso','Testa (surpresa)','Bravo','Sorriso','Outro'];
