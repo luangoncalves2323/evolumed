@@ -140,6 +140,10 @@ button.starb{background:var(--card2);color:var(--ink);border:1px solid var(--lin
 #vmod video{width:100%;max-height:80vh;border-radius:14px;background:#000;display:block}
 #vmod .vx{display:block;margin:0 0 10px auto;background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:8px 14px;font:600 15px system-ui,sans-serif;cursor:pointer}
 #gate a.gzip{display:block;text-align:center;margin-top:10px;padding:11px;border-radius:12px;background:#eef2ff;color:#0a2ddb;font:700 14.5px system-ui,sans-serif;text-decoration:none}
+#gate .nichos{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#gate .nichos button{border:1.5px solid #d5dcf0;background:#fff;border-radius:11px;padding:6px 2px;font:600 11px system-ui,sans-serif;color:#2b3555;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+#gate .nichos img{width:100%;max-width:46px;border-radius:9px}
+#gate .nichos button.on{border-color:#0a2ddb;background:#eef2ff;color:#0a2ddb}
 </style></head><body>
 <header><div class="hrow"><div class="evo"><img src="evolumed-icon.png" alt="" class="evoic"><div><div class="brand">Evolu<span class="med">Med</span></div><div class="sub">Fotos de evolução</div></div></div><div class="sep"></div><div class="clin" id="clin"></div><button id="hVid" class="hvid sairbtn" hidden>▶ Conheça o app</button><button id="sair" class="sairbtn" style="margin-left:8px" hidden>Sair</button></div></header>
 <div id="aviso" class="aviso" hidden></div><main class="wrap" id="app"><p class="status" id="st">Carregando…</p></main>
@@ -159,6 +163,8 @@ button.starb{background:var(--card2);color:var(--ink);border:1px solid var(--lin
  </form>
  <form id="fCri" hidden>
   <label for="cCl">Nome da clínica</label><input id="cCl" required maxlength="60" placeholder="Ex.: Clínica Bella Pele">
+  <label>Área da clínica</label><div class="nichos" id="cNi" role="radiogroup">
+   <button type="button" data-n="capilar" class="on"><img src="nicho-capilar.png" alt="">Capilar</button><button type="button" data-n="odonto"><img src="nicho-odonto.png" alt="">Odonto</button><button type="button" data-n="facial"><img src="nicho-facial.png" alt="">Facial</button><button type="button" data-n="barba"><img src="nicho-barba.png" alt="">Barba</button><button type="button" data-n="depilacao"><img src="nicho-depilacao.png" alt="">Depilação</button></div>
   <label for="cNo">Seu nome</label><input id="cNo" required maxlength="60">
   <label for="cEm">E-mail</label><input id="cEm" type="email" autocomplete="username" required>
   <label for="cSe">Senha (mínimo 6 caracteres)</label><input id="cSe" type="password" autocomplete="new-password" minlength="6" required>
@@ -206,15 +212,17 @@ window.DEMO=(function(){
    av.innerHTML='🔒 <b>Conta de teste do EvoluMed</b>, com 4 pacientes que autorizaram o uso de imagem. Pode testar à vontade: nenhuma alteração fica salva. Paciente bloqueado (Luan Sampaio, fotos ilustrativas): senha <b>1234</b>. <a href="fotos-teste-claudio-ricardo.zip" download style="color:#0a2ddb;font-weight:700">⬇ Baixar fotos de teste para importar</a>'}
   else{cl.innerHTML='';const n=document.createElement('div');n.className='nomecl';n.textContent=ACC.clinica;const sb=document.createElement('div');sb.className='sub';sb.textContent=ACC.nome;cl.append(n,sb);
    av.innerHTML='Versão de demonstração: sua conta e suas fotos ficam guardadas só neste navegador. Teste grátis com até 15 pacientes. <a href="fotos-teste-claudio-ricardo.zip" download style="color:#0a2ddb;font-weight:700">⬇ Baixar fotos de teste</a>'}
+  {const N=['capilar','odonto','facial','barba','depilacao'],ic=document.querySelector('header .evoic');if(ic&&!ACC.demo&&N.includes(ACC.nicho)){ic.src='nicho-'+ACC.nicho+'.png';try{document.querySelector('link[rel~=icon]')&&(document.querySelector('link[rel~=icon]').href=ic.src)}catch(e){}}}
   av.hidden=false;$g('sair').hidden=false;$g('hVid').hidden=false}
  function telaLogin(){const g=$g('gate');g.hidden=false;
   const tab=t=>{$g('tEnt').classList.toggle('on',t==='e');$g('tCri').classList.toggle('on',t==='c');$g('fEnt').hidden=t!=='e';$g('fCri').hidden=t!=='c';msg('')};
+  document.querySelectorAll('#cNi button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#cNi button').forEach(x=>x.classList.toggle('on',x===b))});
   $g('tEnt').onclick=()=>tab('e');$g('tCri').onclick=()=>tab('c');
   $g('gDemo').onclick=()=>entrar({demo:true});
   $g('fEnt').onsubmit=async ev=>{ev.preventDefault();const em=norm($g('eEm').value),pw=$g('eSe').value;
    if(em===DEMO_EMAIL&&pw===DEMO_SENHA)return entrar({demo:true});
    const c=contas()[em];if(!c||(await hash(c.salt,pw))!==c.hash)return msg('E-mail ou senha incorretos.');
-   entrar({email:em,key:'acc:'+em,clinica:c.clinica,nome:c.nome})};
+   entrar({email:em,key:'acc:'+em,clinica:c.clinica,nome:c.nome,nicho:c.nicho})};
   $g('fCri').onsubmit=async ev=>{ev.preventDefault();const em=norm($g('cEm').value),pw=$g('cSe').value,cl=$g('cCl').value.trim(),no=$g('cNo').value.trim();
    if(!cl||!no)return msg('Preencha o nome da clínica e o seu nome.');
    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return msg('Digite um e-mail válido.');
@@ -222,15 +230,15 @@ window.DEMO=(function(){
    if(pw!==$g('cS2').value)return msg('As duas senhas não são iguais.');
    if(em===DEMO_EMAIL)return msg('Esse e-mail é da conta de teste. Use outro.');
    const all=contas();if(all[em])return msg('Já existe uma conta com esse e-mail neste navegador. Use "Entrar".');
-   const salt=hex(crypto.getRandomValues(new Uint8Array(16)));all[em]={clinica:cl,nome:no,salt,hash:await hash(salt,pw),criada:Date.now()};
+   const salt=hex(crypto.getRandomValues(new Uint8Array(16)));const ni=(document.querySelector('#cNi button.on')||{}).dataset?.n||'capilar';all[em]={clinica:cl,nome:no,nicho:ni,salt,hash:await hash(salt,pw),criada:Date.now()};
    if(!salvaContas(all))return msg('Este navegador não deixou salvar a conta (modo anônimo?).');
-   entrar({email:em,key:'acc:'+em,clinica:cl,nome:no})};
+   entrar({email:em,key:'acc:'+em,clinica:cl,nome:no,nicho:ni})};
  }
  document.addEventListener('DOMContentLoaded',()=>{
   $g('sair').onclick=()=>{try{sessionStorage.removeItem('evolumed:sessao')}catch(e){}location.hash='';location.reload()};
   let s=null;try{s=sessionStorage.getItem('evolumed:sessao')}catch(e){}
   if(s==='demo')return entrar({demo:true});
-  if(s){const c=contas()[s];if(c)return entrar({email:s,key:'acc:'+s,clinica:c.clinica,nome:c.nome})}
+  if(s){const c=contas()[s];if(c)return entrar({email:s,key:'acc:'+s,clinica:c.clinica,nome:c.nome,nicho:c.nicho})}
   telaLogin()});
  // ---- carrega os dados da conta
  const snap=c=>({docs:[...st[c].entries()].map(([id,v])=>({id,data:()=>JSON.parse(JSON.stringify(v)),exists:true}))});
