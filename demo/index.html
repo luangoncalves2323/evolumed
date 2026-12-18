@@ -139,6 +139,7 @@ button.starb{background:var(--card2);color:var(--ink);border:1px solid var(--lin
 #vmod .vb{width:100%;max-width:960px}
 #vmod video{width:100%;max-height:80vh;border-radius:14px;background:#000;display:block}
 #vmod .vx{display:block;margin:0 0 10px auto;background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:8px 14px;font:600 15px system-ui,sans-serif;cursor:pointer}
+#gate a.gzip{display:block;text-align:center;margin-top:10px;padding:11px;border-radius:12px;background:#eef2ff;color:#0a2ddb;font:700 14.5px system-ui,sans-serif;text-decoration:none}
 </style></head><body>
 <header><div class="hrow"><div class="evo"><img src="evolumed-icon.png" alt="" class="evoic"><div><div class="brand">Evolu<span class="med">Med</span></div><div class="sub">Fotos de evolução</div></div></div><div class="sep"></div><div class="clin" id="clin"></div><button id="hVid" class="hvid sairbtn" hidden>▶ Conheça o app</button><button id="sair" class="sairbtn" style="margin-left:8px" hidden>Sair</button></div></header>
 <div id="aviso" class="aviso" hidden></div><main class="wrap" id="app"><p class="status" id="st">Carregando…</p></main>
@@ -167,7 +168,9 @@ button.starb{background:var(--card2);color:var(--ink);border:1px solid var(--lin
  </form>
  <div class="msg" id="gMsg" role="alert"></div>
  <div class="demo"><b>Quer ver funcionando com pacientes reais?</b><br>Conta de teste: <b>teste@evolumed.com.br</b> · senha <b>evolumed2026</b>
-  <button id="gDemo" type="button">Entrar na conta de teste</button></div>
+  <button id="gDemo" type="button">Entrar na conta de teste</button>
+  <a class="gzip" href="fotos-teste-claudio-ricardo.zip" download>⬇ Baixar fotos de teste (paciente Cláudio Ricardo)</a>
+  <div class="nota">8 fotos feitas com IA: 1ª sessão (10/06) e 6ª sessão (10/12), em topo, coroa e laterais. Para testar a importação: crie a conta da sua clínica ou entre na de teste, cadastre o paciente "Cláudio Ricardo", clique em Adicionar fotos e envie as 4 da 1ª sessão com Sessão nº 1 e Tratamento Capilar. Depois envie as 4 da 6ª com Sessão nº 6.</div></div>
 </div></div>
 <div id="vmod" hidden><div class="vb"><button class="vx" id="vX" type="button">Fechar ✕</button><video id="vV" controls playsinline preload="none" poster="apresentacao.jpg" src="apresentacao.mp4"></video></div></div>
 <script>
@@ -200,9 +203,9 @@ window.DEMO=(function(){
  function cabecalho(){
   const cl=$g('clin'),av=$g('aviso');
   if(ACC.demo){cl.innerHTML='<img src="logo.png" alt="Homenz Hortolândia" class="logo"><div class="sub" style="color:#ffd76a;font-weight:700;letter-spacing:.04em">CONTA DE TESTE</div>';
-   av.innerHTML='🔒 <b>Conta de teste do EvoluMed</b>, com 4 pacientes que autorizaram o uso de imagem. Pode testar à vontade: nenhuma alteração fica salva. Paciente bloqueado (Luan Sampaio, fotos ilustrativas): senha <b>1234</b>.'}
+   av.innerHTML='🔒 <b>Conta de teste do EvoluMed</b>, com 4 pacientes que autorizaram o uso de imagem. Pode testar à vontade: nenhuma alteração fica salva. Paciente bloqueado (Luan Sampaio, fotos ilustrativas): senha <b>1234</b>. <a href="fotos-teste-claudio-ricardo.zip" download style="color:#0a2ddb;font-weight:700">⬇ Baixar fotos de teste para importar</a>'}
   else{cl.innerHTML='';const n=document.createElement('div');n.className='nomecl';n.textContent=ACC.clinica;const sb=document.createElement('div');sb.className='sub';sb.textContent=ACC.nome;cl.append(n,sb);
-   av.textContent='Versão de demonstração: sua conta e suas fotos ficam guardadas só neste navegador. Teste grátis com até 15 pacientes.'}
+   av.innerHTML='Versão de demonstração: sua conta e suas fotos ficam guardadas só neste navegador. Teste grátis com até 15 pacientes. <a href="fotos-teste-claudio-ricardo.zip" download style="color:#0a2ddb;font-weight:700">⬇ Baixar fotos de teste</a>'}
   av.hidden=false;$g('sair').hidden=false;$g('hVid').hidden=false}
  function telaLogin(){const g=$g('gate');g.hidden=false;
   const tab=t=>{$g('tEnt').classList.toggle('on',t==='e');$g('tCri').classList.toggle('on',t==='c');$g('fEnt').hidden=t!=='e';$g('fCri').hidden=t!=='c';msg('')};
