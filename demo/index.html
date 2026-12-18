@@ -139,13 +139,20 @@ button.starb{background:var(--card2);color:var(--ink);border:1px solid var(--lin
 #vmod .vb{width:100%;max-width:960px}
 #vmod video{width:100%;max-height:80vh;border-radius:14px;background:#000;display:block}
 #vmod .vx{display:block;margin:0 0 10px auto;background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:8px 14px;font:600 15px system-ui,sans-serif;cursor:pointer}
-#gate a.gzip{display:block;text-align:center;margin-top:10px;padding:11px;border-radius:12px;background:#eef2ff;color:#0a2ddb;font:700 14.5px system-ui,sans-serif;text-decoration:none}
+#gate .gzip{width:100%;border:0;cursor:pointer;display:block;text-align:center;margin-top:10px;padding:11px;border-radius:12px;background:#eef2ff;color:#0a2ddb;font:700 14.5px system-ui,sans-serif;text-decoration:none}
 #gate .nichos{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 #gate .nichos button{border:1.5px solid #d5dcf0;background:#fff;border-radius:11px;padding:6px 2px;font:600 11px system-ui,sans-serif;color:#2b3555;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
 #gate .nichos img{width:100%;max-width:46px;border-radius:9px}
 #gate .nichos button.on{border-color:#0a2ddb;background:#eef2ff;color:#0a2ddb}
 #gate a.gplan{display:block;text-align:center;margin-top:14px;padding-top:12px;border-top:1px solid #e6eaf5;color:#11906d;font:600 14px system-ui,sans-serif;text-decoration:none}#gate a.gplan:hover{text-decoration:underline}
 .impt{margin:6px 0 0 6px;border:0;border-radius:9px;padding:6px 12px;background:#0a2ddb;color:#fff;font:700 13.5px system-ui,sans-serif;cursor:pointer}.impt:disabled{opacity:.7}
+#fmod{position:fixed;inset:0;z-index:60;background:#020a2ee6;display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}#fmod[hidden]{display:none}
+#fmod .fb{background:#fff;color:#1c2440;border-radius:18px;padding:18px;max-width:720px;width:100%;font-family:system-ui,sans-serif}
+#fmod .fb .vx{background:#eef2ff;color:#0a2ddb;border:0}#fmod h3{margin:4px 0 6px;font:700 20px Jost,system-ui,sans-serif;color:#0a2ddb}#fmod p{margin:0 0 10px;font-size:14px;line-height:1.45}
+#fmod .fall{width:100%;border:0;border-radius:12px;padding:13px;background:#0a2ddb;color:#fff;font:700 15px system-ui,sans-serif;cursor:pointer;margin:4px 0 12px}
+#fmod .fg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}#fmod .fg a{text-decoration:none;color:#2b3555;font-size:11.5px;text-align:center}
+#fmod .fg img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block;margin-bottom:4px}
+#fmod .fdica{background:#f4f7ff;border-radius:12px;padding:10px 12px}
 </style></head><body>
 <header><div class="hrow"><div class="evo"><img src="evolumed-icon.png" alt="" class="evoic"><div><div class="brand">Evolu<span class="med">Med</span></div><div class="sub">Fotos de evolução</div></div></div><div class="sep"></div><div class="clin" id="clin"></div><button id="hVid" class="hvid sairbtn" hidden>▶ Conheça o app</button><button id="sair" class="sairbtn" style="margin-left:8px" hidden>Sair</button></div></header>
 <div id="aviso" class="aviso" hidden></div><main class="wrap" id="app"><p class="status" id="st">Carregando…</p></main>
@@ -177,9 +184,20 @@ button.starb{background:var(--card2);color:var(--ink);border:1px solid var(--lin
  <div class="msg" id="gMsg" role="alert"></div>
  <div class="demo"><b>Quer ver funcionando com pacientes reais?</b><br>Conta de teste: <b>teste@evolumed.com.br</b> · senha <b>evolumed2026</b>
   <button id="gDemo" type="button">Entrar na conta de teste</button>
-  <div class="nota">Dentro do app, toque em <b>📸 Importar fotos de teste</b> para ver o EvoluMed organizando um paciente novo (fictício, feito com IA).</div></div></div>
+  <button type="button" class="gzip" onclick="abreFotosTeste()">⬇ Baixar fotos de teste (paciente Cláudio Ricardo)</button>
+  <div class="nota">8 fotos de um paciente fictício, feitas com IA. Baixe, entre no app, cadastre o paciente e use "Adicionar fotos" para ver o EvoluMed organizar tudo.</div></div></div>
  <a class="gplan" href="https://glowframe-patient-stories.lovable.app" target="_blank" rel="noopener">Conheça os planos e o teste grátis →</a>
 </div></div>
+<div id="fmod" hidden><div class="fb"><button class="vx" type="button" onclick="document.getElementById('fmod').hidden=true">Fechar ✕</button>
+<h3>Fotos de teste · Cláudio Ricardo</h3><p>Paciente fictício, fotos feitas com IA. 1ª sessão em 10/06/2026 e 6ª sessão em 10/12/2026.</p>
+<button type="button" class="fall" id="fAll">⬇ Baixar as 8 fotos</button>
+<div class="fg"><a href="fotos-teste/claudio-s1-topo.jpg" download="Claudio Ricardo - 1a sessao - 2026-06-10 - 1 Topo.jpg"><img src="fotos-teste/claudio-s1-topo.jpg" alt="" loading="lazy"><span>1ª sessão · Topo</span></a><a href="fotos-teste/claudio-s1-coroa.jpg" download="Claudio Ricardo - 1a sessao - 2026-06-10 - 2 Coroa.jpg"><img src="fotos-teste/claudio-s1-coroa.jpg" alt="" loading="lazy"><span>1ª sessão · Coroa</span></a><a href="fotos-teste/claudio-s1-lateral-esq.jpg" download="Claudio Ricardo - 1a sessao - 2026-06-10 - 3 Lateral esq.jpg"><img src="fotos-teste/claudio-s1-lateral-esq.jpg" alt="" loading="lazy"><span>1ª sessão · Lateral esq</span></a><a href="fotos-teste/claudio-s1-lateral-dir.jpg" download="Claudio Ricardo - 1a sessao - 2026-06-10 - 4 Lateral dir.jpg"><img src="fotos-teste/claudio-s1-lateral-dir.jpg" alt="" loading="lazy"><span>1ª sessão · Lateral dir</span></a><a href="fotos-teste/claudio-s6-topo.jpg" download="Claudio Ricardo - 6a sessao - 2026-12-10 - 1 Topo.jpg"><img src="fotos-teste/claudio-s6-topo.jpg" alt="" loading="lazy"><span>6ª sessão · Topo</span></a><a href="fotos-teste/claudio-s6-coroa.jpg" download="Claudio Ricardo - 6a sessao - 2026-12-10 - 2 Coroa.jpg"><img src="fotos-teste/claudio-s6-coroa.jpg" alt="" loading="lazy"><span>6ª sessão · Coroa</span></a><a href="fotos-teste/claudio-s6-lateral-esq.jpg" download="Claudio Ricardo - 6a sessao - 2026-12-10 - 3 Lateral esq.jpg"><img src="fotos-teste/claudio-s6-lateral-esq.jpg" alt="" loading="lazy"><span>6ª sessão · Lateral esq</span></a><a href="fotos-teste/claudio-s6-lateral-dir.jpg" download="Claudio Ricardo - 6a sessao - 2026-12-10 - 4 Lateral dir.jpg"><img src="fotos-teste/claudio-s6-lateral-dir.jpg" alt="" loading="lazy"><span>6ª sessão · Lateral dir</span></a></div>
+<p class="fdica"><b>Como testar:</b> entre no app, crie o paciente "Cláudio Ricardo" (área Capilar), clique em <b>Adicionar fotos</b> e envie as 4 fotos da 1ª sessão com Sessão nº 1. Depois envie as 4 da 6ª com Sessão nº 6. A data e os ângulos já vêm preenchidos. Se o navegador perguntar, permita baixar vários arquivos.</p></div></div>
+<script>
+function abreFotosTeste(){document.getElementById('fmod').hidden=false}
+document.getElementById('fAll').onclick=async()=>{const L=[...document.querySelectorAll('#fmod .fg a')];for(const a of L){const x=document.createElement('a');x.href=a.href;x.download=a.getAttribute('download');document.body.appendChild(x);x.click();x.remove();await new Promise(r=>setTimeout(r,400))}};
+document.getElementById('fmod').onclick=e=>{if(e.target.id==='fmod')e.target.hidden=true};
+</script>
 <div id="vmod" hidden><div class="vb"><button class="vx" id="vX" type="button">Fechar ✕</button><video id="vV" controls playsinline preload="none" poster="apresentacao.jpg" src="apresentacao.mp4"></video></div></div>
 <script>
 (()=>{const m=document.getElementById('vmod'),v=document.getElementById('vV');
@@ -211,9 +229,9 @@ window.DEMO=(function(){
  function cabecalho(){
   const cl=$g('clin'),av=$g('aviso');
   if(ACC.demo){cl.innerHTML='<img src="logo.png" alt="Homenz Hortolândia" class="logo"><div class="sub" style="color:#ffd76a;font-weight:700;letter-spacing:.04em">CONTA DE TESTE</div>';
-   av.innerHTML='🔒 <b>Conta de teste do EvoluMed</b>, com 4 pacientes que autorizaram o uso de imagem. Pode testar à vontade: nenhuma alteração fica salva. Paciente bloqueado (Luan Sampaio, fotos ilustrativas): senha <b>1234</b>. <button class="impt" onclick="importaTeste(this)">📸 Importar fotos de teste</button>'}
+   av.innerHTML='🔒 <b>Conta de teste do EvoluMed</b>, com 4 pacientes que autorizaram o uso de imagem. Pode testar à vontade: nenhuma alteração fica salva. Paciente bloqueado (Luan Sampaio, fotos ilustrativas): senha <b>1234</b>. <button class="impt" onclick="abreFotosTeste()">⬇ Baixar fotos de teste</button>'}
   else{cl.innerHTML='';const n=document.createElement('div');n.className='nomecl';n.textContent=ACC.clinica;const sb=document.createElement('div');sb.className='sub';sb.textContent=ACC.nome;cl.append(n,sb);
-   av.innerHTML='Versão de demonstração: sua conta e suas fotos ficam guardadas só neste navegador. Teste grátis com até 15 pacientes. <button class="impt" onclick="importaTeste(this)">📸 Importar fotos de teste</button>'}
+   av.innerHTML='Versão de demonstração: sua conta e suas fotos ficam guardadas só neste navegador. Teste grátis com até 15 pacientes. <button class="impt" onclick="abreFotosTeste()">⬇ Baixar fotos de teste</button>'}
   {const N=['capilar','odonto','facial','barba','depilacao'],ic=document.querySelector('header .evoic');if(ic&&!ACC.demo&&N.includes(ACC.nicho)){ic.src='nicho-'+ACC.nicho+'.png';try{document.querySelector('link[rel~=icon]')&&(document.querySelector('link[rel~=icon]').href=ic.src)}catch(e){}}}
   av.hidden=false;$g('sair').hidden=false;$g('hVid').hidden=false}
  function telaLogin(){const g=$g('gate');g.hidden=false;
@@ -512,7 +530,8 @@ function upload(p,pre){
  <p class="note">Pode escolher várias de uma vez. Se as fotos vieram pelo WhatsApp, confira a data acima.</p><div id="ul"></div><div class="prog" hidden><i></i></div><p class="note" id="um"></p>`,
  `<button class="ghost" data-close>Cancelar</button><button id="ug" disabled>Salvar fotos</button>`);
  let files=[];
- const opA=(i,cur)=>{const L=angsDe($('#ut').value);const def=L[Math.min(i,L===ANG?4:3)];const v=cur&&L.includes(cur)?cur:def;return L.map(a=>`<option ${a===v?'selected':''}>${a}</option>`).join('')};
+ const angNome=n=>{n=(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return /lateral.?esq/.test(n)?'Lateral esq.':/lateral.?dir/.test(n)?'Lateral dir.':/coroa/.test(n)?'Coroa':/topo/.test(n)?'Topo':/frente/.test(n)?'Frente':null};
+ const opA=(i,cur)=>{const L=angsDe($('#ut').value);const g=angNome(files[i]&&files[i].name);const def=g&&L.includes(g)?g:L[Math.min(i,L===ANG?4:3)];const v=cur&&L.includes(cur)?cur:def;return L.map(a=>`<option ${a===v?'selected':''}>${a}</option>`).join('')};
  $('#ut').onchange=()=>document.querySelectorAll('#ul select[data-a]').forEach(sel=>{sel.innerHTML=opA(+sel.dataset.a,sel.value)});
  $('#uf').onchange=e=>{files=[...e.target.files];if(!files.length)return;
   if(!(pre&&pre.d)){const d=dataDoNome(files[0].name)||new Date(files[0].lastModified).toLocaleDateString('sv-SE');if(d)$('#ud').value=d}

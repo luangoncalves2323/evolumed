@@ -354,7 +354,8 @@ function upload(p,pre){
  <p class="note">Pode escolher várias de uma vez. Se as fotos vieram pelo WhatsApp, confira a data acima.</p><div id="ul"></div><div class="prog" hidden><i></i></div><p class="note" id="um"></p>`,
  `<button class="ghost" data-close>Cancelar</button><button id="ug" disabled>Salvar fotos</button>`);
  let files=[];
- const opA=(i,cur)=>{const L=angsDe($('#ut').value);const def=L[Math.min(i,L===ANG?4:3)];const v=cur&&L.includes(cur)?cur:def;return L.map(a=>`<option ${a===v?'selected':''}>${a}</option>`).join('')};
+ const angNome=n=>{n=(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return /lateral.?esq/.test(n)?'Lateral esq.':/lateral.?dir/.test(n)?'Lateral dir.':/coroa/.test(n)?'Coroa':/topo/.test(n)?'Topo':/frente/.test(n)?'Frente':null};
+ const opA=(i,cur)=>{const L=angsDe($('#ut').value);const g=angNome(files[i]&&files[i].name);const def=g&&L.includes(g)?g:L[Math.min(i,L===ANG?4:3)];const v=cur&&L.includes(cur)?cur:def;return L.map(a=>`<option ${a===v?'selected':''}>${a}</option>`).join('')};
  $('#ut').onchange=()=>document.querySelectorAll('#ul select[data-a]').forEach(sel=>{sel.innerHTML=opA(+sel.dataset.a,sel.value)});
  $('#uf').onchange=e=>{files=[...e.target.files];if(!files.length)return;
   if(!(pre&&pre.d)){const d=dataDoNome(files[0].name)||new Date(files[0].lastModified).toLocaleDateString('sv-SE');if(d)$('#ud').value=d}
