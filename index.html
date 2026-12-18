@@ -340,6 +340,8 @@ function novoPaciente(p){
  $('#ps').onclick=()=>salvar(false);if($('#pf'))$('#pf').onclick=()=>salvar(true);
 }
 function dataDoNome(n){let m=n.match(/(20\d\d)[-_.]?(\d\d)[-_.]?(\d\d)/);if(m)return `${m[1]}-${m[2]}-${m[3]}`;m=n.match(/(\d\d)[-_.](\d\d)[-_.](20\d\d)/);if(m)return `${m[3]}-${m[2]}-${m[1]}`;return ''}
+// número da sessão no nome do arquivo (ex.: "6a sessao", "6ª sessão"): permite mandar várias sessões de uma vez
+const sesNome=n=>{const m=String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/(\d{1,2})\s*(?:a|o|ª|º)?\s*sess/);return m?+m[1]:0};
 function editaDesc(p,x){if(!x)return;
  modal(`${x.n}ª sessão · ${fmt(x.data)}`,`<label for="ed">O que foi feito nesta sessão</label><input id="ed" value="${esc(x.desc||descAuto(p.id,x))}" placeholder="Ex.: Radiofrequência, Kit 1, Toxina 50 UI"><p class="note">Vale para todas as fotos desta sessão.</p><p class="note" id="em"></p>`,`<button class="ghost" data-close>Cancelar</button><button id="es">Salvar</button>`);
  $('#es').onclick=async()=>{const b=$('#es');b.disabled=true;const v=$('#ed').value.trim();
@@ -359,22 +361,22 @@ function upload(p,pre){
  $('#ut').onchange=()=>document.querySelectorAll('#ul select[data-a]').forEach(sel=>{sel.innerHTML=opA(+sel.dataset.a,sel.value)});
  $('#uf').onchange=e=>{files=[...e.target.files];if(!files.length)return;
   if(!(pre&&pre.d)){const d=dataDoNome(files[0].name)||new Date(files[0].lastModified).toLocaleDateString('sv-SE');if(d)$('#ud').value=d}
-  $('#ul').innerHTML=files.map((f,i)=>`<div class="up"><img alt="" data-i="${i}"><small>${esc(f.name)}</small><select data-a="${i}" aria-label="Ângulo">${opA(i)}</select></div>`).join('');
+  $('#ul').innerHTML=files.map((f,i)=>`<div class="up"><img alt="" data-i="${i}"><small>${esc(f.name)}</small>${(k=>k?`<small style="color:var(--acc,#11b98a);font-weight:700">${k}ª sessão${(d=>d?' · '+fmt(d):'')(dataDoNome(f.name))}</small>`:'')(sesNome(f.name))}<select data-a="${i}" aria-label="Ângulo">${opA(i)}</select></div>`).join('');
   files.forEach((f,i)=>{$(`img[data-i="${i}"]`).src=URL.createObjectURL(f)});$('#ug').disabled=false;
   checaRepetidas()};
  let hs=[],rep=[];
  async function checaRepetidas(){const fs=files;$('#ug').disabled=true;$('#um').textContent='Conferindo se alguma foto já foi enviada…';
   hs=await Promise.all(fs.map(f=>dhash(URL.createObjectURL(f))));const ex=await hashesExistentes();if(fs!==files)return;
   rep=hs.map((h,i)=>{if(!h)return null;const m=ex.find(e=>dist(e.h,h)<=4);if(m)return 'Essa foto já foi enviada: '+descreve(m.f)+'.';
-   const j=hs.findIndex((o,k)=>k<i&&o&&dist(o,h)<=4);return j>=0?`Repetida nesta seleção (igual à foto ${j+1}).`:null});
+   const j=hs.findIndex((o,k)=>k<i&&o&&dist(o,h)<=4&&sesNome(fs[k].name)===sesNome(fs[i].name));return j>=0?`Repetida nesta seleção (igual à foto ${j+1}).`:null});
   let n=0;rep.forEach((r,i)=>{if(!r)return;n++;const box=$(`img[data-i="${i}"]`).parentElement;const w=document.createElement('div');w.className='warn';
    w.innerHTML=`<b>⚠ ${esc(r)}</b><label><input type="checkbox" data-force="${i}"> enviar mesmo assim</label>`;box.appendChild(w)});
   $('#um').textContent=n?`${n} foto${n>1?'s':''} repetida${n>1?'s':''}: ${n>1?'elas não serão enviadas':'ela não será enviada'}, a menos que você marque “enviar mesmo assim”.`:'';$('#ug').disabled=false}
  $('#ug').onclick=async()=>{const b=$('#ug');b.disabled=true;const n=+$('#us').value||prox,d=$('#ud').value||today(),pr=$('.prog'),bar=pr.firstChild;pr.hidden=false;
   const pula=i=>rep[i]&&!$(`[data-force="${i}"]`)?.checked;
   try{for(let i=0;i<files.length;i++){if(pula(i)){bar.style.width=((i+1)/files.length*100)+'%';continue}$('#um').textContent=`Enviando ${i+1} de ${files.length}…`;
-   const blob=await reduzir(files[i]);const a=await assets.upload(blob);const id=p.id+'-'+n+'-'+Date.now()+'-'+i;if(i===0&&p.virtual){await salvaPac(p,{});p.virtual=false}
-   await db.doc('fotos/'+id).set({pacienteId:p.id,sessao:n,data:d,tratamento:$('#ut').value,descricao:$('#uo').value.trim(),angulo:$(`[data-a="${i}"]`).value,assetId:a.id,phash:hs[i]||null,criadoEm:new Date().toISOString()});
+   const sn=sesNome(files[i].name),fs=sn&&dataDoNome(files[i].name),ns=sn||n,ds=fs||d;const blob=await reduzir(files[i]);const a=await assets.upload(blob);const id=p.id+'-'+ns+'-'+Date.now()+'-'+i;if(i===0&&p.virtual){await salvaPac(p,{});p.virtual=false}
+   await db.doc('fotos/'+id).set({pacienteId:p.id,sessao:ns,data:ds,tratamento:$('#ut').value,descricao:$('#uo').value.trim(),angulo:$(`[data-a="${i}"]`).value,assetId:a.id,phash:hs[i]||null,criadoEm:new Date().toISOString()});
    bar.style.width=((i+1)/files.length*100)+'%'}
    dlg.close();tab='linha'}catch(err){$('#um').textContent='Não consegui enviar: '+(err&&err.message||err);b.disabled=false}};
 }
