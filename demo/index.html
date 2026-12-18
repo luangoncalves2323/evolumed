@@ -118,7 +118,7 @@ button.starb{background:var(--card2);color:var(--ink);border:1px solid var(--lin
 #gate[hidden]{display:none}
 #gate .gbox{width:100%;max-width:420px;background:#fff;border-radius:22px;padding:28px 24px 24px;box-shadow:0 24px 60px #02104a66;margin:auto}
 #gate .gtop{display:flex;align-items:center;gap:12px;margin-bottom:6px}#gate .gtop img{width:52px;height:52px;border-radius:13px}
-#gate .gmasc{display:block;width:100%;height:auto;margin:0 0 14px}#gate .gb{font:700 40px Jost,system-ui,sans-serif;color:#0a2ddb;text-align:center;line-height:1.1}#gate .gb span{color:#11b98a}
+#gate .gmasc{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 14px}#gate .gmasc figure{margin:0;text-align:center}#gate .gmasc img{width:100%;height:auto;display:block;border-radius:12px}#gate .gmasc figcaption{margin-top:5px;font:700 12px Jost,system-ui,sans-serif;color:#0a2ddb;letter-spacing:.01em}#gate .gb{font:700 40px Jost,system-ui,sans-serif;color:#0a2ddb;text-align:center;line-height:1.1}#gate .gb span{color:#11b98a}
 #gate .gs{color:#4a5578;font-size:15px;margin:4px 0 18px;text-align:center}
 #gate .tabs{display:flex;background:#eef2ff;border-radius:12px;padding:4px;margin-bottom:6px}
 #gate .tabs button{flex:1;border:0;background:none;padding:10px;border-radius:9px;font:600 15px system-ui,sans-serif;color:#3a4670;cursor:pointer}
@@ -151,7 +151,7 @@ button.starb{background:var(--card2);color:var(--ink);border:1px solid var(--lin
 <dialog id="dlg"><div class="dh"><h3 id="dt"></h3><button class="ghost" data-close>Fechar</button></div><div class="db" id="dbody"></div><div class="df" id="dfoot"></div></dialog>
 
 <div id="gate" hidden><div class="gbox">
- <img class="gmasc" src="mascotes.png" alt="Capilar, odonto, facial, barba e depilação">
+ <div class="gmasc"><figure><img src="nicho-capilar.png" alt=""><figcaption>Capilar</figcaption></figure><figure><img src="nicho-odonto.png" alt=""><figcaption>Odonto</figcaption></figure><figure><img src="nicho-facial.png" alt=""><figcaption>Facial</figcaption></figure><figure><img src="nicho-barba.png" alt=""><figcaption>Barba</figcaption></figure><figure><img src="nicho-depilacao.png" alt=""><figcaption>Depilação</figcaption></figure></div>
  <div class="gb">Evolu<span>Med</span></div>
  <div class="gs">Fotos de evolução dos seus pacientes, organizadas sozinhas.</div>
  <button type="button" class="vbtn" id="gVid">▶ Conheça o EvoluMed em vídeo</button>
