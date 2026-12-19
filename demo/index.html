@@ -405,7 +405,7 @@ async function gerarPost(A,B){
   [[ia,A,'ANTES'],[ib,B,'DEPOIS']].forEach(([im,f,lab],i)=>{
    const X=bx[i],Y=by;x.save();x.shadowColor='rgba(70,225,215,.55)';x.shadowBlur=28;rr(X,Y,bw,bh,28);x.fillStyle='#0b1530';x.fill();x.restore();
    x.save();rr(X,Y,bw,bh,28);x.clip();
-   const a=Object.assign({z:1,x:0,y:0},f.aj||{}),k=Math.max(bw/im.width,bh/im.height),dw=im.width*k,dh=im.height*k;
+   const a=AJN(f.aj),k=Math.max(bw/im.width,bh/im.height),dw=im.width*k,dh=im.height*k;
    x.filter='blur(18px) brightness(.55)';x.drawImage(im,X+bw/2-dw*0.6,Y+bh/2-dh*0.6,dw*1.2,dh*1.2);x.filter='none';x.translate(X+bw/2+a.x/100*bw,Y+bh/2+a.y/100*bh);x.scale(a.z,a.z);x.drawImage(im,-dw/2,-dh/2,dw,dh);x.restore();
    x.save();rr(X,Y,bw,bh,28);x.lineWidth=5;x.strokeStyle='#46e1d7';x.stroke();x.restore();
    x.font='700 34px Jost, Poppins, sans-serif';const t=lab,tw=x.measureText(t).width,pw=tw+56,ph=62,px=X+bw/2-pw/2,py=Y+bh-ph-22;
@@ -429,7 +429,8 @@ function resumo(p){const L=estDe(p.id);if(!L.length)return '';
   let big=n?`${n}ª sessão`:'Sessão',sub;
   if(n&&tot){big=`${n} de ${tot}`;sub=n>=tot?'pacote concluído':`faltam ${tot-n} sess${tot-n>1?'ões':'ão'}`}else sub='total do pacote não informado';
   return `<div><small>${esc(t)} · última em ${fmt(e.data)}</small><b>${esc(big)}</b><small>${esc(sub)}</small></div>`}).join('')}</div>`}
-const fit=f=>f&&f.aj?'':'fit';const tf=f=>{const a=(f&&f.aj)||{};return `transform:translate(${a.x||0}%,${a.y||0}%) scale(${a.z||1})`};
+const AJN=a=>{a=Object.assign({z:1,x:0,y:0},a||{});if(a.auto){const z=Math.min(1.4,Math.max(1,a.z)),h=(z-1)/2*100,c=t=>Math.max(-h,Math.min(h,t));a={...a,z,x:c(a.x),y:c(a.y)}}return a};
+const fit=f=>f&&f.aj?'':'fit';const tf=f=>{const a=AJN(f&&f.aj);return `transform:translate(${a.x||0}%,${a.y||0}%) scale(${a.z||1})`};
 function comparar(tv,s){
  const angs=ANG.filter(a=>s.some(x=>x.fotos.some(f=>f.angulo===a&&!(a==='Frente'&&(f.tratamento||x.trat||cur.area||'Capilar')==='Capilar'))));if(!angs.length)angs.push(...ANG.filter(a=>s.some(x=>x.fotos.some(f=>f.angulo===a))));
  const st=comparar.st&&comparar.st.pid===cur.id?comparar.st:(comparar.st={pid:cur.id,a:angs[0],x:s[0].k,y:s[s.length-1].k,modo:'lado',al:false,qual:'y',fx:null,fy:null,op:50});
@@ -439,7 +440,7 @@ function comparar(tv,s){
  const A=pick(st.x,st.fx),B=pick(st.y,st.fy);
  const tall=[A,B].some(f=>f&&f.tratamento==='Corporal')?' tall':'';if(!st.dir||st.dirTall!==!!tall){st.dir=tall?'h':'v';st.dirTall=!!tall}const hz=st.dir==='h'&&!st.al?' hz':'';
  const strip=(k,lab,sel)=>{const x=s.find(z=>z.k===(k==='x'?st.x:st.y));if(!x)return'';return `<div><label>${lab} · toque na foto que quer usar</label><div class="pk">${x.fotos.map(f=>`<button class="${sel&&sel.id===f.id?'on':''}" data-pk="${k}" data-id="${esc(f.id)}" aria-pressed="${sel&&sel.id===f.id}"><img loading="lazy" src="${esc(src(f))}" alt=""><small>${esc(f.angulo)}</small></button>`).join('')}</div></div>`};
- const aj=f=>Object.assign({z:1,x:0,y:0},f&&f.aj||{});
+ const aj=f=>AJN(f&&f.aj);
  tv.innerHTML=`<div class="cmp"><div><label for="ca">Ângulo</label><select id="ca">${angs.map(a=>`<option ${a===st.a?'selected':''}>${esc(a)}</option>`).join('')}</select></div>
  <div><label for="cx">Antes</label><select id="cx">${opt(st.x)}</select></div><div><label for="cy">Depois</label><select id="cy">${opt(st.y)}</select></div></div>
  <div class="pks">${strip('x','Foto do ANTES',A)}${strip('y','Foto do DEPOIS',B)}</div>
@@ -629,16 +630,16 @@ async function cabeca(f){
    return{u:(best[0]*k+k/2)/w,v:(best[1]*k+k/2)/h,w:ww,iw,ih}}}
  return{u:med(sel.map(r=>r[2]))/w,v:med(sel.map(r=>r[0]))/h,w:wm/w,iw,ih}}
 function ajDe(d){const s=Math.max(3/d.iw,4/d.ih),px=(d.u*d.iw*s-(d.iw*s-3)/2)/3,py=(d.v*d.ih*s-(d.ih*s-4)/2)/4,wf=d.w*d.iw*s/3;
- const z=Math.min(2.2,Math.max(1,.95/wf)),h=(z-1)/2,cl=t=>Math.max(-h,Math.min(h,t)),r=v=>Math.round(v*1000)/1000;return{x:r(cl(-z*(px-.5))*100),y:r(cl(-z*(py-.5))*100),z:r(z),auto:true}}
+ const z=Math.min(1.4,Math.max(1,.9/wf)),h=Math.abs(z-1)/2,cl=t=>Math.max(-h,Math.min(h,t)),r=v=>Math.round(v*1000)/1000;return{x:r(cl(-z*(px-.5))*100),y:r(cl(-z*(py-.5))*100),z:r(z),auto:true}}
 // alinha o PAR (antes e depois) junto: mesmo tamanho de cabeça e mesma posição, sem deixar faixa vazia na moldura
 function geoCab(d){const s=Math.max(3/d.iw,4/d.ih);return{px:(d.u*d.iw*s-(d.iw*s-3)/2)/3,py:(d.v*d.ih*s-(d.ih*s-4)/2)/4,wf:d.w*d.iw*s/3}}
-function ajPar(dA,dB){const g=[geoCab(dA),geoCab(dB)],r3=v=>Math.round(v*1000)/1000,wmin=Math.min(g[0].wf,g[1].wf),W0=Math.min(Math.max(.9,g[0].wf,g[1].wf),2.2*wmin),Wmax=Math.min(2.2*wmin,W0*1.1);
+function ajPar(dA,dB){const g=[geoCab(dA),geoCab(dB)],r3=v=>Math.round(v*1000)/1000,wmin=Math.min(g[0].wf,g[1].wf),W0=.9,Wmax=W0*1.1;
  let W=W0;
- const iv=(zz,c)=>{const a=.5+zz*(c-.5),h=(zz-1)/2;return[a-h,a+h]},
+ const iv=(zz,c)=>{const a=.5+zz*(c-.5),h=Math.abs(zz-1)/2;return[a-h,a+h]},
   pick=I=>{const lo=Math.max(I[0][0],I[1][0]),hi=Math.min(I[0][1],I[1][1]);return lo<=hi?{ok:1,v:Math.min(hi,Math.max(lo,.5))}:{ok:0,v:(lo+hi)/2}};
- for(let it=0;;it++){const z=g.map(q=>Math.min(2.2,Math.max(1,W/q.wf)));
+ for(let it=0;;it++){const z=g.map(q=>Math.min(1.4,Math.max(1,W/q.wf)));
   const tx=pick([iv(z[0],g[0].px),iv(z[1],g[1].px)]),ty=pick([iv(z[0],g[0].py),iv(z[1],g[1].py)]);
-  if((tx.ok&&ty.ok)||W>=Wmax-1e-6||it>=40)return g.map((q,i)=>{const h=(z[i]-1)/2,cl=t=>Math.max(-h,Math.min(h,t));
+  if((tx.ok&&ty.ok)||W>=Wmax-1e-6||it>=40)return g.map((q,i)=>{const h=Math.abs(z[i]-1)/2,cl=t=>Math.max(-h,Math.min(h,t));
    return{x:r3(cl(tx.v-.5-z[i]*(q.px-.5))*100),y:r3(cl(ty.v-.5-z[i]*(q.py-.5))*100),z:r3(z[i]),auto:true}});
   W=Math.min(Wmax,W*1.04)}}
 const TC=f=>f.angulo==='Topo'||f.angulo==='Coroa';
