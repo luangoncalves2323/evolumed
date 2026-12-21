@@ -509,8 +509,10 @@ function comparar(tv,s){
   W[st.qual].x=+(p0.x+(e.clientX-p0.cx)/(r.width*V.s)*100).toFixed(3);W[st.qual].y=+(p0.y+(e.clientY-p0.cy)/(r.height*V.s)*100).toFixed(3);apply(st.qual)};
  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pin=null;if(!pts.size)p0=null};sl.onpointerup=up;sl.onpointercancel=up;
  $('#zs').onclick=async()=>{const b=$('#zs');b.disabled=true;$('#zmsg').textContent='Salvando…';
-  try{for(const k of ['x','y']){const f=fo(k),a={...W[k]};delete a.auto;const orig=a.fit&&(a.z||1)===1&&!a.x&&!a.y&&!a.r;f.aj=orig?null:a;await db.doc('fotos/'+f.id).update({aj:orig?null:a})}
-   st.al=false;comparar(tv,s)}catch(err){b.disabled=false;$('#zmsg').textContent='Não consegui salvar: '+(err&&err.message||err)}};
+  const ups=[];for(const k of ['x','y']){const f=fo(k),a={...W[k]};delete a.auto;const orig=a.fit&&(a.z||1)===1&&!a.x&&!a.y&&!a.r;ups.push([f,orig?null:a])}
+  for(const[f,v]of ups){f.aj=v;const g=F.find(z=>z.id===f.id);if(g)g.aj=v}
+  st.al=false;render();
+  try{for(const[f,v]of ups)await db.doc('fotos/'+f.id).update({aj:v})}catch(err){alert('Não consegui salvar o ajuste: '+(err&&err.message||err))}};
 }
 function modal(t,body,foot){$('#dt').textContent=t;$('#dbody').innerHTML=body;$('#dfoot').innerHTML=foot||'';dlg.showModal()}
 dlg.addEventListener('click',e=>{if(e.target.closest('[data-close]'))dlg.close()});
