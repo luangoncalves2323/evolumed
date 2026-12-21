@@ -407,8 +407,8 @@ async function gerarPost(A,B){
   [[ia,A,'ANTES'],[ib,B,'DEPOIS']].forEach(([im,f,lab],i)=>{
    const X=bx[i],Y=by;x.save();x.shadowColor='rgba(70,225,215,.55)';x.shadowBlur=28;rr(X,Y,bw,bh,28);x.fillStyle='#0b1530';x.fill();x.restore();
    x.save();rr(X,Y,bw,bh,28);x.clip();
-   const a=AJN(f.aj),rq=ROT(a,tall).q,k=rq?Math.max(bw/im.height,bh/im.width):Math.max(bw/im.width,bh/im.height),dw=im.width*k,dh=im.height*k;
-   x.filter='blur(18px) brightness(.55)';x.drawImage(im,X+bw/2-dw*0.6,Y+bh/2-dh*0.6,dw*1.2,dh*1.2);x.filter='none';x.translate(X+bw/2+a.x/100*bw,Y+bh/2+a.y/100*bh);x.scale(a.z,a.z);if(a.r)x.rotate(a.r*Math.PI/180);x.drawImage(im,-dw/2,-dh/2,dw,dh);x.restore();
+   const a=AJN(f.aj),rq=ROT(a,tall).q,M=a.fit?Math.min:Math.max,k=rq?M(bw/im.height,bh/im.width):M(bw/im.width,bh/im.height),dw=im.width*k,dh=im.height*k;
+   x.filter='blur(18px) brightness(.55)';{const kc=Math.max(bw/im.width,bh/im.height)*1.2,cw=im.width*kc,chh=im.height*kc;x.drawImage(im,X+bw/2-cw/2,Y+bh/2-chh/2,cw,chh)}x.filter='none';x.translate(X+bw/2+a.x/100*bw,Y+bh/2+a.y/100*bh);x.scale(a.z,a.z);if(a.r)x.rotate(a.r*Math.PI/180);x.drawImage(im,-dw/2,-dh/2,dw,dh);x.restore();
    x.save();rr(X,Y,bw,bh,28);x.lineWidth=5;x.strokeStyle='#46e1d7';x.stroke();x.restore();
    x.font='700 34px Jost, Poppins, sans-serif';const t=lab,tw=x.measureText(t).width,pw=tw+56,ph=62,px=X+bw/2-pw/2,py=Y+bh-ph-22;
    rr(px,py,pw,ph,31);x.fillStyle='rgba(5,15,51,.88)';x.fill();x.lineWidth=3;x.strokeStyle='#46e1d7';x.stroke();
@@ -438,7 +438,8 @@ const TP=a=>{const z=a.z||1,P=(T,e)=>{const h=Math.max(0,(z-1)/2),t=Math.max(-h,
 const ESC=a=>a&&a.auto&&((a.ex||1)>1.001||(a.ey||1)>1.001);
 // girar: foto de lado (90°) troca largura e altura da caixa para continuar preenchendo a moldura
 const ROT=(a,t)=>{const r=a.r||0,A=t?9/16:3/4,q=!!r&&Math.abs(((r%180)+180)%180-90)<45;return{r,A,q,box:q?`position:absolute;width:${100/A}%;height:${100*A}%;left:${(100-100/A)/2}%;top:${(100-100*A)/2}%;`:''}};
-const STY=(a,t)=>{if(a.r){const R=ROT(a,t),x=R.q?(a.x||0)*R.A:(a.x||0),y=R.q?(a.y||0)/R.A:(a.y||0);return `${R.box}transform:translate(${x}%,${y}%) scale(${a.z||1}) rotate(${R.r}deg)`}if(ESC(a)){const r=TP(a);return `transform:${r.t};object-position:${r.o}`}return `transform:translate(${a.x||0}%,${a.y||0}%) scale(${a.z||1})`};
+const STY=(a,t)=>{const o=a.fit?'object-fit:contain;':'';return o+STY0(a,t)};
+const STY0=(a,t)=>{if(a.r){const R=ROT(a,t),x=R.q?(a.x||0)*R.A:(a.x||0),y=R.q?(a.y||0)/R.A:(a.y||0);return `${R.box}transform:translate(${x}%,${y}%) scale(${a.z||1}) rotate(${R.r}deg)`}if(ESC(a)){const r=TP(a);return `transform:${r.t};object-position:${r.o}`}return `transform:translate(${a.x||0}%,${a.y||0}%) scale(${a.z||1})`};
 const tf=f=>STY(AJN(f&&f.aj),f&&f.tratamento==='Corporal');
 function comparar(tv,s){
  const angs=ANG.filter(a=>s.some(x=>x.fotos.some(f=>f.angulo===a&&!(a==='Frente'&&(f.tratamento||x.trat||cur.area||'Capilar')==='Capilar'))));if(!angs.length)angs.push(...ANG.filter(a=>s.some(x=>x.fotos.some(f=>f.angulo===a))));
@@ -463,7 +464,7 @@ function comparar(tv,s){
  <p class="note help" style="margin:0">As barras dos lados também mudam o tamanho (esquerda: ANTES, direita: DEPOIS). O zoom (🔍) só aproxima a tela para ver detalhes; com zoom, toque em “Mover tela” para andar pela foto.</p>
  <div class="r rt"><span class="note">Girar a foto:</span><button class="ghost" data-rt="-90" aria-label="Girar 90 graus para a esquerda">↺ 90°</button><button class="ghost" data-rt="-1" aria-label="Girar 1 grau para a esquerda">↺ 1°</button><b id="rtl">0°</b><button class="ghost" data-rt="1" aria-label="Girar 1 grau para a direita">↻ 1°</button><button class="ghost" data-rt="90" aria-label="Girar 90 graus para a direita">↻ 90°</button></div>
  <div class="r"><span class="note">Ajuste fino:</span><div class="pad"><span></span><button class="ghost" data-n="0,-1" aria-label="Para cima">↑</button><span></span><button class="ghost" data-n="-1,0" aria-label="Para a esquerda">←</button><button class="ghost" data-n="0,1" aria-label="Para baixo">↓</button><button class="ghost" data-n="1,0" aria-label="Para a direita">→</button></div></div>
- <div class="r"><button class="ghost" id="zr">Voltar ao original</button><button id="zs" style="margin-left:auto">Salvar ajuste</button></div><p class="note" id="zmsg" style="margin:0"></p></div></div>`:''}`}`;
+ <div class="r"><button class="ghost" id="zr">Voltar ao original (foto inteira)</button><button id="zs" style="margin-left:auto">Salvar ajuste</button></div><p class="note" id="zmsg" style="margin:0"></p></div></div>`:''}`}`;
  $('#ca').onchange=e=>{st.a=e.target.value;st.fx=st.fy=null;comparar(tv,s)};$('#cx').onchange=e=>{st.x=e.target.value;st.fx=null;comparar(tv,s)};$('#cy').onchange=e=>{st.y=e.target.value;st.fy=null;comparar(tv,s)};
  tv.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{st[b.dataset.pk==='x'?'fx':'fy']=b.dataset.id;comparar(tv,s)});
  $('#m1').onclick=()=>{st.modo='lado';st.al=false;comparar(tv,s)};$('#m2').onclick=()=>{st.modo='cort';st.al=false;comparar(tv,s)};
@@ -477,7 +478,7 @@ function comparar(tv,s){
  if(!st.al){const vt=sl.classList.contains('hz');const set=e=>{const r=sl.getBoundingClientRect();if(vt){const p=Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100));sl.querySelector('.top').style.clipPath=`inset(${p}% 0 0 0)`;sl.querySelector('.h').style.top=p+'%';return}const p=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));sl.querySelector('.top').style.clipPath=`inset(0 0 0 ${p}%)`;sl.querySelector('.h').style.left=p+'%'};
   sl.onpointerdown=e=>{sl.setPointerCapture(e.pointerId);set(e)};sl.onpointermove=e=>{if(e.buttons)set(e)};return}
  // modo ajustar
- const W={x:aj(A),y:aj(B)};const img=k=>k==='x'?$('#ia'):$('#ib');const fo=k=>k==='x'?A:B;
+ const W={x:aj(A),y:aj(B)};if(!A.aj)W.x.fit=true;if(!B.aj)W.y.fit=true;const img=k=>k==='x'?$('#ia'):$('#ib');const fo=k=>k==='x'?A:B;
  const apply=k=>{img(k).setAttribute('style',STY(W[k],fo(k).tratamento==='Corporal'))};
  const sync=()=>{tv.querySelectorAll('[data-zz]').forEach(r=>r.value=W[r.dataset.zz].z);if($('#rtl'))$('#rtl').textContent=(W[st.qual].r||0)+'°';$('#rA').classList.toggle('on',st.qual==='x');$('#rB').classList.toggle('on',st.qual==='y')};
  const qsel=k=>{st.qual=k;$('#qa').className=k==='x'?'':'ghost';$('#qb').className=k==='y'?'':'ghost';sync()};
@@ -486,7 +487,7 @@ function comparar(tv,s){
  tv.querySelectorAll('[data-zp]').forEach(b=>b.onclick=()=>{const k=b.dataset.zp;qsel(k);W[k].z=Math.min(2.5,+(W[k].z+.005).toFixed(3));apply(k);sync()});
  $('#qa').onclick=()=>qsel('x');$('#qb').onclick=()=>qsel('y');sync();
  const top=sl.querySelector('.top');const setOp=()=>{top.style.opacity=st.op/100};setOp();$('#op').oninput=e=>{st.op=+e.target.value;setOp()};
- $('#zr').onclick=()=>{W[st.qual]={z:1,x:0,y:0};apply(st.qual);sync()};
+ $('#zr').onclick=()=>{W[st.qual]={z:1,x:0,y:0,fit:true};apply(st.qual);sync()};
  const stg=$('#stg');const V={s:1,x:0,y:0};let panMode=false;
  const clampV=()=>{const r=sl.getBoundingClientRect();V.s=Math.max(1,Math.min(5,V.s));V.x=Math.min(0,Math.max(r.width*(1-V.s),V.x));V.y=Math.min(0,Math.max(r.height*(1-V.s),V.y))};
  const applyV=()=>{clampV();stg.style.transform=`translate(${V.x}px,${V.y}px) scale(${V.s})`;$('#vzl').textContent=(+V.s.toFixed(1))+'×'};
@@ -508,7 +509,7 @@ function comparar(tv,s){
   W[st.qual].x=+(p0.x+(e.clientX-p0.cx)/(r.width*V.s)*100).toFixed(3);W[st.qual].y=+(p0.y+(e.clientY-p0.cy)/(r.height*V.s)*100).toFixed(3);apply(st.qual)};
  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pin=null;if(!pts.size)p0=null};sl.onpointerup=up;sl.onpointercancel=up;
  $('#zs').onclick=async()=>{const b=$('#zs');b.disabled=true;$('#zmsg').textContent='Salvando…';
-  try{for(const k of ['x','y']){const f=fo(k),a=W[k],orig=(a.z||1)===1&&!a.x&&!a.y&&!a.r;f.aj=orig?null:a;await db.doc('fotos/'+f.id).update({aj:orig?null:a})}
+  try{for(const k of ['x','y']){const f=fo(k),a=W[k],orig=a.fit&&(a.z||1)===1&&!a.x&&!a.y&&!a.r;f.aj=orig?null:a;await db.doc('fotos/'+f.id).update({aj:orig?null:a})}
    st.al=false;comparar(tv,s)}catch(err){b.disabled=false;$('#zmsg').textContent='Não consegui salvar: '+(err&&err.message||err)}};
 }
 function modal(t,body,foot){$('#dt').textContent=t;$('#dbody').innerHTML=body;$('#dfoot').innerHTML=foot||'';dlg.showModal()}
