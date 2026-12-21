@@ -508,7 +508,7 @@ function comparar(tv,s){
   W[st.qual].x=+(p0.x+(e.clientX-p0.cx)/(r.width*V.s)*100).toFixed(3);W[st.qual].y=+(p0.y+(e.clientY-p0.cy)/(r.height*V.s)*100).toFixed(3);apply(st.qual)};
  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pin=null;if(!pts.size)p0=null};sl.onpointerup=up;sl.onpointercancel=up;
  $('#zs').onclick=async()=>{const b=$('#zs');b.disabled=true;$('#zmsg').textContent='Salvando…';
-  try{for(const k of ['x','y']){const f=fo(k),a=W[k];f.aj=a;await db.doc('fotos/'+f.id).update({aj:a})}
+  try{for(const k of ['x','y']){const f=fo(k),a=W[k],orig=(a.z||1)===1&&!a.x&&!a.y&&!a.r;f.aj=orig?null:a;await db.doc('fotos/'+f.id).update({aj:orig?null:a})}
    st.al=false;comparar(tv,s)}catch(err){b.disabled=false;$('#zmsg').textContent='Não consegui salvar: '+(err&&err.message||err)}};
 }
 function modal(t,body,foot){$('#dt').textContent=t;$('#dbody').innerHTML=body;$('#dfoot').innerHTML=foot||'';dlg.showModal()}
@@ -641,17 +641,19 @@ async function cabeca(f){
    return{u:(best[0]*k+k/2)/w,v:(best[1]*k+k/2)/h,w:ww,iw,ih}}}
  return{u:med(sel.map(r=>r[2]))/w,v:med(sel.map(r=>r[0]))/h,w:wm/w,iw,ih}}
 function ajDe(d){const s=Math.max(3/d.iw,4/d.ih),px=(d.u*d.iw*s-(d.iw*s-3)/2)/3,py=(d.v*d.ih*s-(d.ih*s-4)/2)/4,wf=d.w*d.iw*s/3,ex=d.iw*s/3,ey=d.ih*s/4;
- const z=Math.min(1.2,Math.max(1,.72/wf)),hx=(z*ex-1)/2,hy=(z*ey-1)/2,cx=t=>Math.max(-hx,Math.min(hx,t)),cy=t=>Math.max(-hy,Math.min(hy,t)),r=v=>Math.round(v*1000)/1000;return{x:r(cx(-z*(px-.5))*100),y:r(cy(-z*(py-.5))*100),z:r(z),ex:r(ex),ey:r(ey),auto:true}}
+ const z=Math.min(1.2,Math.max(1,.72/wf)),hx=(z*ex-1)/2,hy=(z*ey-1)/2,cx=t=>Math.max(-hx,Math.min(hx,t)),cy=t=>Math.max(-hy,Math.min(hy,t)),r=v=>Math.round(v*1000)/1000;return{x:r(FIT(-z*(px-.5),z,px,z*wf/2,hx)*100),y:r(FIT(-z*(py-.5),z,py,z*wf*.45,hy)*100),z:r(z),ex:r(ex),ey:r(ey),auto:true}}
 // alinha o PAR (antes e depois) junto: mesmo tamanho de cabeça e mesma posição, sem deixar faixa vazia na moldura
 function geoCab(d){const s=Math.max(3/d.iw,4/d.ih);return{px:(d.u*d.iw*s-(d.iw*s-3)/2)/3,py:(d.v*d.ih*s-(d.ih*s-4)/2)/4,wf:d.w*d.iw*s/3,ex:d.iw*s/3,ey:d.ih*s/4}}
+const FIT=(T,z,c,half,h)=>{const lo=half-.5-z*(c-.5),hi=.5-half-z*(c-.5);if(lo<=hi)T=Math.max(lo,Math.min(hi,T));return Math.max(-h,Math.min(h,T))};
 function ajPar(dA,dB){const g=[geoCab(dA),geoCab(dB)],r3=v=>Math.round(v*1000)/1000,wmin=Math.min(g[0].wf,g[1].wf),W0=.72,Wmax=.8;
  let W=W0;
  const iv=(zz,c,e)=>{const a=.5+zz*(c-.5),h=(zz*e-1)/2;return[a-h,a+h]},
   pick=I=>{const lo=Math.max(I[0][0],I[1][0]),hi=Math.min(I[0][1],I[1][1]);return lo<=hi?{ok:1,v:Math.min(hi,Math.max(lo,.5))}:{ok:0,v:(lo+hi)/2}};
  for(let it=0;;it++){const z=g.map(q=>Math.min(1.2,Math.max(1,W/q.wf)));
   const tx=pick([iv(z[0],g[0].px,g[0].ex),iv(z[1],g[1].px,g[1].ex)]),ty=pick([iv(z[0],g[0].py,g[0].ey),iv(z[1],g[1].py,g[1].ey)]);
-  if((tx.ok&&ty.ok)||W>=Wmax-1e-6||it>=40)return g.map((q,i)=>{const hx=(z[i]*q.ex-1)/2,hy=(z[i]*q.ey-1)/2,cx=t=>Math.max(-hx,Math.min(hx,t)),cy=t=>Math.max(-hy,Math.min(hy,t));
-   return{x:r3(cx(tx.v-.5-z[i]*(q.px-.5))*100),y:r3(cy(ty.v-.5-z[i]*(q.py-.5))*100),z:r3(z[i]),ex:r3(q.ex),ey:r3(q.ey),auto:true}});
+  if((tx.ok&&ty.ok)||W>=Wmax-1e-6||it>=40)return g.map((q,i)=>{const hx=(z[i]*q.ex-1)/2,hy=(z[i]*q.ey-1)/2;
+   // a cabeça inteira tem prioridade: se a posição comum cortaria a cabeça desta foto, ela se ajusta sozinha
+   return{x:r3(FIT(tx.v-.5-z[i]*(q.px-.5),z[i],q.px,z[i]*q.wf/2,hx)*100),y:r3(FIT(ty.v-.5-z[i]*(q.py-.5),z[i],q.py,z[i]*q.wf*.45,hy)*100),z:r3(z[i]),ex:r3(q.ex),ey:r3(q.ey),auto:true}});
   W=Math.min(Wmax,W*1.04)}}
 const TC=f=>f.angulo==='Topo'||f.angulo==='Coroa';
 function alinhar(){
