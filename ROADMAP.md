@@ -1,7 +1,7 @@
 # 🗺️ ROADMAP — EvoluMed
 
 > Sistema de fotos de evolução de pacientes para clínicas de estética e saúde.
-> Nasceu na Clínica Homenz Hortolândia, onde é usado no dia a dia: 231 pacientes e mais de 3.000 fotos.
+> Nasceu na Clínica Homenz Hortolândia, onde é usado no dia a dia: 176 pacientes cadastrados e mais de 3.000 fotos (3.056 em 20/12).
 
 **Legenda:** ✅ pronto · 🚧 em andamento · 📅 planejado · 💡 ideia
 
