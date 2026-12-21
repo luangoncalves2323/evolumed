@@ -435,7 +435,7 @@ const AJN=a=>{a=Object.assign({z:1,x:0,y:0},a||{});if(a.auto){const z=Math.min(1
 const fit=f=>f&&f.aj?'':'fit';
 // foto com proporção diferente da moldura: parte do deslocamento vira object-position (mostra a parte escondida em vez de deixar faixa vazia)
 const TP=a=>{const z=a.z||1,P=(T,e)=>{const h=Math.max(0,(z-1)/2),t=Math.max(-h,Math.min(h,T)),d=(T-t)/z,o=(e||1)-1;return[t*100,o>.001?Math.max(0,Math.min(100,50-d*100/o)):50]},[x,px]=P((a.x||0)/100,a.ex),[y,py]=P((a.y||0)/100,a.ey);return{t:`translate(${x}%,${y}%) scale(${z})`,o:`${px}% ${py}%`}};
-const ESC=a=>a&&a.auto&&((a.ex||1)>1.001||(a.ey||1)>1.001);
+const ESC=a=>a&&((a.ex||1)>1.001||(a.ey||1)>1.001);
 // girar: foto de lado (90°) troca largura e altura da caixa para continuar preenchendo a moldura
 const ROT=(a,t)=>{const r=a.r||0,A=t?9/16:3/4,q=!!r&&Math.abs(((r%180)+180)%180-90)<45;return{r,A,q,box:q?`position:absolute;width:${100/A}%;height:${100*A}%;left:${(100-100/A)/2}%;top:${(100-100*A)/2}%;`:''}};
 const STY=(a,t)=>{const o=a.fit?'object-fit:contain;':'';return o+STY0(a,t)};
@@ -509,7 +509,7 @@ function comparar(tv,s){
   W[st.qual].x=+(p0.x+(e.clientX-p0.cx)/(r.width*V.s)*100).toFixed(3);W[st.qual].y=+(p0.y+(e.clientY-p0.cy)/(r.height*V.s)*100).toFixed(3);apply(st.qual)};
  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pin=null;if(!pts.size)p0=null};sl.onpointerup=up;sl.onpointercancel=up;
  $('#zs').onclick=async()=>{const b=$('#zs');b.disabled=true;$('#zmsg').textContent='Salvando…';
-  try{for(const k of ['x','y']){const f=fo(k),a=W[k],orig=a.fit&&(a.z||1)===1&&!a.x&&!a.y&&!a.r;f.aj=orig?null:a;await db.doc('fotos/'+f.id).update({aj:orig?null:a})}
+  try{for(const k of ['x','y']){const f=fo(k),a={...W[k]};delete a.auto;const orig=a.fit&&(a.z||1)===1&&!a.x&&!a.y&&!a.r;f.aj=orig?null:a;await db.doc('fotos/'+f.id).update({aj:orig?null:a})}
    st.al=false;comparar(tv,s)}catch(err){b.disabled=false;$('#zmsg').textContent='Não consegui salvar: '+(err&&err.message||err)}};
 }
 function modal(t,body,foot){$('#dt').textContent=t;$('#dbody').innerHTML=body;$('#dfoot').innerHTML=foot||'';dlg.showModal()}
