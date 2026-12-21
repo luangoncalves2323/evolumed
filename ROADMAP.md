@@ -27,14 +27,14 @@ Hoje a profissional tira a foto em sala, manda no WhatsApp da clínica, baixa no
 - ✅ Ajuste de enquadramento com zoom, para alinhar as fotos
 - ✅ Descrição de cada sessão
 - ✅ Filtro por área: capilar, facial e corporal
-- ✅ Envio de várias fotos de uma vez, com data lida do nome do arquivo
+- ✅ Envio de várias fotos de uma vez: **sessão e data preenchidas sozinhas**, lidas do nome do arquivo ou de dentro da foto (EXIF), mesmo quando o celular renomeia as fotos; dá para mandar várias sessões de uma vez
 - ✅ Logo e identidade visual do EvoluMed
 - ✅ Site de apresentação do produto (Lovable)
 
 ## ✅ Fase 2 — Clínica real (pronto, com uma importação em andamento)
 
 - ✅ Importar as fotos antigas das pastas da clínica (OneDrive): todas as pastas de pacientes importadas
-- 🚧 Importar fotos do grupo "FOTOS" do WhatsApp: primeiras sessões importadas, o restante em andamento
+- 🚧 Importar fotos do grupo "FOTOS" do WhatsApp: as sessões novas já entram pelo WhatsApp Web (19/12: 10 pacientes e 49 fotos de uma vez, com paciente novo cadastrado na hora); fotos mais antigas em andamento
 - 📅 Importar as pastas "Fotos <mês>", "ANTES E DEPOIS" e "Nova pasta" (fotos sem nome de paciente)
 - ✅ Aviso de **foto repetida** quando a mesma foto é enviada duas vezes (assinatura visual da foto)
 - ✅ Kit e tratamento de cada sessão puxados do sistema de estoque
@@ -44,6 +44,7 @@ Hoje a profissional tira a foto em sala, manda no WhatsApp da clínica, baixa no
 - ✅ **Observação no paciente** (ex.: "Não autorizou o uso de imagem"), com ⚠ na lista
 - ✅ **Paciente bloqueado com senha**, para quem não autorizou o uso de imagem
 - ✅ Vídeo de apresentação do sistema (no site e no YouTube)
+- 🚧 Fotos lançadas no **UNO CRM** (aba Clínico › Arquivos): já dá para conferir quais pacientes têm foto lá e não estão no EvoluMed; falta um jeito de baixar, porque o UNO não libera o download
 
 ## 🚧 Fase 3 — Produto para outras clínicas (em andamento)
 
@@ -52,7 +53,7 @@ Hoje a profissional tira a foto em sala, manda no WhatsApp da clínica, baixa no
 - ✅ **Conta de teste** com 4 pacientes reais que autorizaram o uso de imagem (nada do que é mexido fica salvo)
 - ✅ **Teste grátis** com até 15 pacientes
 - ✅ **Outras áreas além do capilar:** no cadastro, a clínica escolhe capilar, odonto, facial, barba ou depilação, e o ícone do EvoluMed muda conforme a área
-- ✅ **Fotos de teste** com um clique ("Importar fotos de teste"): paciente fictício, feito com IA, para ver a importação funcionando
+- ✅ **Fotos de teste** para baixar com um clique ("Baixar fotos de teste"): paciente fictício feito com IA, com sessão e data no nome, para testar o envio de fotos
 - ✅ Site de vendas e app ligados: o site leva para o app e o app volta para os planos
 - 📅 Fotos guardadas na **nuvem com segurança** (Supabase, com criptografia e backup), para entrar de qualquer celular ou computador
 - 📅 Login por profissional, com permissões diferentes (quem só vê e quem pode editar)
@@ -63,7 +64,8 @@ Hoje a profissional tira a foto em sala, manda no WhatsApp da clínica, baixa no
 ## 💡 Fase 4 — Diferenciais
 
 - ✅ **Imagem pronta para o Instagram** com o antes e depois, a logo da clínica e o aviso "Publicação autorizada pelo paciente" (botão "Gerar imagem do post")
-- ✅ **Alinhamento automático** de topo e coroa: o sistema acha a cabeça em cada foto e iguala tamanho e posição
+- ✅ **Alinhamento automático** de topo e coroa: o sistema acha a cabeça em cada foto e alinha o antes e o depois juntos, no mesmo tamanho, sem faixa vazia e sem cortar a cabeça (zoom máximo de 1,4x)
+- ✅ App mais leve no celular: o alinhamento não trava mais a tela, a tela inteira ficou mais compacta e "Ajustar tamanho" rola até a foto
 - 💡 **Guia de enquadramento** na câmera (silhueta na tela para a foto sair sempre no mesmo ângulo)
 - 💡 **Lembrete** quando a sessão foi lançada e a foto não foi tirada
 - 💡 **Portal do paciente:** o paciente recebe um link, entra com o CPF e um código de acesso e vê a própria evolução, só para leitura e com registro de acesso (LGPD)
@@ -84,4 +86,4 @@ Hoje a profissional tira a foto em sala, manda no WhatsApp da clínica, baixa no
 
 ---
 
-*Equipe: Luan e sócio (Homenz Hortolândia) · Projeto do curso de IA · Feito com Claude, Lovable, ElevenLabs e Suno · Mais de 100 versões em duas semanas · Atualizado em 17/12/2026*
+*Equipe: Luan e sócio (Homenz Hortolândia) · Projeto do curso de IA · Feito com Claude, Lovable, ElevenLabs e Suno · Mais de 100 versões em duas semanas · Atualizado em 20/12/2026*
