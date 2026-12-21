@@ -34,7 +34,7 @@ Hoje a profissional tira a foto em sala, manda no WhatsApp da clínica, baixa no
 ## ✅ Fase 2 — Clínica real (pronto, com uma importação em andamento)
 
 - ✅ Importar as fotos antigas das pastas da clínica (OneDrive): todas as pastas de pacientes importadas
-- 🚧 Importar fotos do grupo "FOTOS" do WhatsApp: as sessões novas já entram pelo WhatsApp Web (19/12: 10 pacientes e 49 fotos de uma vez, com paciente novo cadastrado na hora); fotos mais antigas em andamento
+- 🚧 Importar fotos do grupo "FOTOS" do WhatsApp: as sessões novas já entram pelo WhatsApp Web (19/12: 9 pacientes e 49 fotos de uma vez, com paciente novo cadastrado na hora); fotos mais antigas em andamento
 - 📅 Importar as pastas "Fotos <mês>", "ANTES E DEPOIS" e "Nova pasta" (fotos sem nome de paciente)
 - ✅ Aviso de **foto repetida** quando a mesma foto é enviada duas vezes (assinatura visual da foto)
 - ✅ Kit e tratamento de cada sessão puxados do sistema de estoque
