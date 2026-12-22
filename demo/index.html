@@ -417,7 +417,7 @@ async function gerarPost(A,B){
   x.textAlign='center';x.textBaseline='alphabetic';
   x.fillStyle='#fff';x.font='500 30px Jost, Poppins, sans-serif';x.fillText(fmt(A.data)+'  →  '+fmt(B.data),W/2,by+bh+76);
   x.fillStyle='rgba(255,255,255,.85)';x.font='500 24px Jost, Poppins, sans-serif';x.fillText('Publicação autorizada pelo paciente. Resultados podem variar.',W/2,H-56);
-  let url;try{url=c.toDataURL('image/jpeg',.92)}catch(e){throw new Error('o navegador bloqueou a montagem ('+(e&&e.name||'erro')+')')}const nome='antes-depois-'+(A.angulo||'foto').toLowerCase()+'.jpg';
+  let url;try{url=c.toDataURL('image/jpeg',.92)}catch(e){throw new Error('o navegador bloqueou a montagem ('+(e&&e.name||'erro')+')')}const nome=('Post '+((p&&p.nome)||'paciente')+' - '+(A.angulo||'foto')+' '+(A.sessao||'?')+'ª x '+(B.sessao||'?')+'ª sessão').replace(/[\\/:*?"<>|]/g,'-').replace(/\s+/g,' ').trim()+'.jpg';
   modal('Imagem do post',`<img class="big" src="${url}" alt="Imagem do post"><p class="note">Tamanho do feed do Instagram (1080×1350). No celular, você também pode segurar a imagem para salvar.</p>`,`<button class="ghost" data-close>Fechar</button><button class="ghost" id="psh">Compartilhar</button><button id="pdl">Baixar imagem</button>`);
   const blob=await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('imagem')),'image/jpeg',.92)),file=new File([blob],nome,{type:'image/jpeg'});
   const dl=window.claude&&window.claude.use?await window.claude.use('downloads').catch(()=>null):null,pb=$('#pdl');
