@@ -301,7 +301,7 @@ window.importaTeste=async function(btn){
 const ANG=['Frente','Topo','Coroa','Lateral esq.','Lateral dir.','Repouso','Testa (surpresa)','Bravo','Sorriso','Outro'];
 const AREAS=['Capilar','Facial','Corporal'];
 const angsDe=t=>t==='Capilar'?ANG.filter(a=>a!=='Frente'):ANG; // capilar não tem foto de frente
-let db=null,assets=null,P=[],F=[],E=[],A=[],cur=null,tab='linha',q='';
+let db=null,assets=null,P=[],F=[],E=[],ER=[],A=[],cur=null,tab='linha',q='';
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -686,9 +686,11 @@ const t=setTimeout(()=>{if(!db&&document.getElementById('gate').hidden){$('#st')
  db=await DEMO.ready;clearTimeout(t);assets=DEMO.assets;
  if(!db){render();return}
  let a=0,b=0;
- db.collection('pacientes').onSnapshot(sn=>{P=sn.docs.map(d=>({id:d.id,...d.data()}));a=1;if(b)keep()},e=>{app.innerHTML='<p class="status">Erro ao ler pacientes.</p>'});
+ db.collection('pacientes').onSnapshot(sn=>{P=sn.docs.map(d=>({id:d.id,...d.data()}));remap();a=1;if(b)keep()},e=>{app.innerHTML='<p class="status">Erro ao ler pacientes.</p>'});
  db.collection('fotos').onSnapshot(sn=>{F=sn.docs.map(d=>({id:d.id,...d.data()}));b=1;if(a)keep()},e=>{});
- db.collection('estoque').onSnapshot(sn=>{E=parseRows(sn.docs.map(d=>d.data()));if(a&&b)keep()},e=>{});
+ db.collection('estoque').onSnapshot(sn=>{ER=parseRows(sn.docs.map(d=>d.data()));remap();if(a&&b)keep()},e=>{});
+ // nome do estoque (completo) -> paciente do EvoluMed: pelo id, pelo nome ou pelos apelidos (aliases) guardados no paciente
+ function remap(){const AL=new Map();for(const x of P){AL.set(x.id,x.id);if(x.nome)AL.set(slug(x.nome),x.id);(x.aliases||[]).forEach(k=>AL.set(k,x.id))}E=ER.map(e=>({...e,pacienteId:AL.get(e.pacienteId)||e.pacienteId}))}
  function keep(){if(dlg.open&&$('#dbody input[type=file]'))return;render()}
 })();
 }
