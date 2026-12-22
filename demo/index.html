@@ -434,7 +434,7 @@ function resumo(p){const L=estDe(p.id);if(!L.length)return '';
 const AJN=a=>{a=Object.assign({z:1,x:0,y:0},a||{});if(a.auto){const z=Math.min(1.2,Math.max(1,a.z)),hx=(z*(a.ex||1)-1)/2*100,hy=(z*(a.ey||1)-1)/2*100;a={...a,z,x:Math.max(-hx,Math.min(hx,a.x)),y:Math.max(-hy,Math.min(hy,a.y))}}return a};
 const fit=f=>f&&f.aj?'':'fit';
 // foto com proporção diferente da moldura: parte do deslocamento vira object-position (mostra a parte escondida em vez de deixar faixa vazia)
-const TP=a=>{const z=a.z||1,P=(T,e)=>{const h=Math.max(0,(z-1)/2),t=Math.max(-h,Math.min(h,T)),d=(T-t)/z,o=(e||1)-1;return[t*100,o>.001?Math.max(0,Math.min(100,50-d*100/o)):50]},[x,px]=P((a.x||0)/100,a.ex),[y,py]=P((a.y||0)/100,a.ey);return{t:`translate(${x}%,${y}%) scale(${z})`,o:`${px}% ${py}%`}};
+const TP=a=>{const z=a.z||1,P=(T,e)=>{const h=Math.max(0,(z-1)/2),o=(e||1)-1;let t=Math.max(-h,Math.min(h,T));const d=(T-t)/z,ps=o>.001?Math.max(0,Math.min(100,50-d*100/o)):50;t+=(d-(50-ps)*o/100)*z;return[t*100,ps]},[x,px]=P((a.x||0)/100,a.ex),[y,py]=P((a.y||0)/100,a.ey);return{t:`translate(${x}%,${y}%) scale(${z})`,o:`${px}% ${py}%`}};
 const ESC=a=>a&&((a.ex||1)>1.001||(a.ey||1)>1.001);
 // girar: foto de lado (90°) troca largura e altura da caixa para continuar preenchendo a moldura
 const ROT=(a,t)=>{const r=a.r||0,A=t?9/16:3/4,q=!!r&&Math.abs(((r%180)+180)%180-90)<45;return{r,A,q,box:q?`position:absolute;width:${100/A}%;height:${100*A}%;left:${(100-100/A)/2}%;top:${(100-100*A)/2}%;`:''}};
