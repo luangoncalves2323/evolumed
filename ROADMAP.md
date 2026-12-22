@@ -69,6 +69,7 @@ Hoje a profissional tira a foto em sala, manda no WhatsApp da clínica, baixa no
 - 💡 **Guia de enquadramento** na câmera (silhueta na tela para a foto sair sempre no mesmo ângulo)
 - 💡 **Lembrete** quando a sessão foi lançada e a foto não foi tirada
 - 💡 **Portal do paciente:** o paciente recebe um link, entra com o CPF e um código de acesso e vê a própria evolução, só para leitura e com registro de acesso (LGPD)
+- 💡 **Imagens de post salvas na pasta do paciente:** cada imagem gerada para o Instagram fica guardada numa subpasta "Posts", dentro da pasta do paciente, separada das fotos das sessões
 - 💡 Relatório de evolução em PDF para enviar ao paciente
 - 💡 Igualar luz e cor das fotos automaticamente
 - 💡 Integração com sistemas de agenda e CRM das clínicas
